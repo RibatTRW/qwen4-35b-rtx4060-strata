@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Arial, sans-serif">
+<title>Where the model lives</title>
+<rect x="0" y="0" width="960" height="360" rx="16" fill="#0c1626"/>
+<text x="32" y="46" fill="#f3f7ff" font-size="26" font-weight="700">Where the model lives</text>
+<text x="32" y="80" fill="#b5c5da" font-size="18" font-weight="400">The GPU caches 17.9% of expert slots and serves 76.5–86.2% of expert requests.</text>
+<rect x="30" y="106" width="292" height="228" rx="12" fill="#16253b"/>
+<rect x="250" y="130" width="29" height="5" rx="2" fill="#65ead0"/>
+<rect x="262" y="126" width="29" height="5" rx="2" fill="#65ead0"/>
+<rect x="274" y="122" width="29" height="5" rx="2" fill="#65ead0"/>
+<text x="46" y="140" fill="#65ead0" font-size="21" font-weight="700">RTX 4060</text>
+<text x="46" y="174" fill="#f3f7ff" font-size="23" font-weight="700">8 GB VRAM</text>
+<rect x="46" y="191" width="260" height="1" rx="0" fill="#40516a"/>
+<text x="46" y="222" fill="#b5c5da" font-size="18" font-weight="400">1,828 cached experts</text>
+<text x="46" y="251" fill="#b5c5da" font-size="18" font-weight="400">Static 128K KV cache</text>
+<text x="46" y="280" fill="#b5c5da" font-size="18" font-weight="400">Dense weights + LM head</text>
+<text x="46" y="309" fill="#b5c5da" font-size="18" font-weight="400">DFlash2 drafter</text>
+<rect x="334" y="106" width="292" height="228" rx="12" fill="#16253b"/>
+<rect x="554" y="130" width="29" height="5" rx="2" fill="#92baff"/>
+<rect x="566" y="126" width="29" height="5" rx="2" fill="#92baff"/>
+<rect x="578" y="122" width="29" height="5" rx="2" fill="#92baff"/>
+<text x="350" y="140" fill="#92baff" font-size="21" font-weight="700">Ryzen 7 8845HS</text>
+<text x="350" y="174" fill="#f3f7ff" font-size="23" font-weight="700">32 GB DDR5</text>
+<rect x="350" y="191" width="260" height="1" rx="0" fill="#40516a"/>
+<text x="350" y="222" fill="#b5c5da" font-size="18" font-weight="400">CPU handles cache misses</text>
+<text x="350" y="251" fill="#b5c5da" font-size="18" font-weight="400">Token embeddings</text>
+<text x="350" y="280" fill="#b5c5da" font-size="18" font-weight="400">Prompt and chat caches</text>
+<text x="350" y="309" fill="#b5c5da" font-size="18" font-weight="400">BF16 vision projector</text>
+<rect x="638" y="106" width="292" height="228" rx="12" fill="#16253b"/>
+<rect x="858" y="130" width="29" height="5" rx="2" fill="#ffcb80"/>
+<rect x="870" y="126" width="29" height="5" rx="2" fill="#ffcb80"/>
+<rect x="882" y="122" width="29" height="5" rx="2" fill="#ffcb80"/>
+<text x="654" y="140" fill="#ffcb80" font-size="21" font-weight="700">NVMe SSD</text>
+<text x="654" y="174" fill="#f3f7ff" font-size="23" font-weight="700">10.73 GiB table</text>
+<rect x="654" y="191" width="260" height="1" rx="0" fill="#40516a"/>
+<text x="654" y="222" fill="#b5c5da" font-size="18" font-weight="400">Per-layer embeddings</text>
+<text x="654" y="251" fill="#b5c5da" font-size="18" font-weight="400">IQ4_NL n-grams</text>
+<text x="654" y="280" fill="#b5c5da" font-size="18" font-weight="400">Rows read on demand</text>
+<text x="654" y="309" fill="#b5c5da" font-size="18" font-weight="400">Direct I/O</text>
+</svg>

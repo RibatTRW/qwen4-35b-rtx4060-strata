@@ -1,14 +1,21 @@
-# Qwen4-35B-A3B-Uncensored on RTX 4060 8 GB Laptop (Strata + DFlash2, 128K Zero-OOM)
+# Qwen4-35B-A3B-Uncensored on an 8 GB RTX 4060
 
-> **~97–103 tok/s decode · ~2,085 tok/s prefill · 128K static context (0.0 MiB VRAM growth) · 208 ms short TTFT · BF16 CPU vision · ~22.6 GiB total memory** on an **8 GB RTX 4060 Laptop GPU + 32 GB DDR5**.
+![Strata and DFlash2 on an RTX 4060 laptop with 32 GB DDR5 and 128K context](docs/images/overview.svg)
 
-This repository documents and packages my end-to-end local inference setup and 3-phase optimization work for running **Qwen4-35B-A3B-Uncensored** (`IQ3_S-RCO`) at **full 128K context** with **DFlash2 speculative decoding**, **vision**, **reasoning**, and **tool calling** on a single 8 GB laptop GPU using **[Strata](https://github.com/Niko1221/Strata)** and **[Omarchy Local AI](https://github.com/omacom/omarchy-local-ai)**.
+**[Quick start](#quick-start--reproduction)** · [Benchmark results](#headline-results) · [Memory placement](#architecture--memory-placement) · [Host profile](configs/strata-profile.host.json) · [Verification data](benchmarks/gates-phase3-128k-live.json)
 
-Over three systematic, noise-controlled hill-climbing phases (166 logged benchmark runs across `llama.cpp` and `Strata`), this configuration moved single-user decode from **`33.17 tok/s`** (`llama.cpp` default `-fit on` at 32K) to **`96.9 tok/s` median / `102.9–129.0 tok/s` sustained & code** on **128K static context**, while increasing cold prefill throughput by **3.6×** (`~559 → ~2,085 tok/s`) and cutting peak combined memory by **~6 GiB** (`28.7 → 22.6 GiB`).
+Run **Qwen4-35B-A3B-Uncensored** locally with vision, reasoning and tool calling using [Strata](https://github.com/Niko1221/Strata) and [Omarchy Local AI](https://github.com/omacom/omarchy-local-ai). The GPU reserves the full 128K KV cache at startup. In the verification run, VRAM usage grew by **0.0 MiB** as the context filled.
 
----
+| Configuration | Single-user decode | Peak RAM + VRAM |
+|---|---:|---:|
+| llama.cpp baseline · 32K | 33.17 tok/s | 28.66 GiB |
+| Strata Phase 2 · 128K | **96.86 tok/s** | 22.64 GiB |
+| Strata Phase 3 · 128K with vision and an active desktop | **85.6–97.5 tok/s** | ~22.9–24.8 GiB |
 
-## Table of Contents
+The Phase 3 setup reached **2,085 tok/s** on cold prefill and **208 ms** to first token on short prompts. See the [experiment log](benchmarks/EXPERIMENT_LOG.md) for the tuning history across 166 runs.
+
+<details>
+<summary>Full table of contents</summary>
 
 - [Headline Results](#headline-results)
 - [Measured Hardware](#measured-hardware)
@@ -24,9 +31,11 @@ Over three systematic, noise-controlled hill-climbing phases (166 logged benchma
 - [Credits & Acknowledgments](#credits--acknowledgments)
 - [License](#license)
 
----
+</details>
 
 ## Headline Results
+
+![Median decode rose from 33.17 to 96.86 tokens per second across four configurations.](docs/images/decode.svg)
 
 All hill-climb benchmarks were run on AC power (`performance` CPU governor) using an interleaved **Control → Candidate → Control** protocol (`scripts/bench.py` + `scripts/queue.sh`) with token counts taken strictly from server `usage` stats (`stream_options: {"include_usage": true}`).
 
@@ -59,6 +68,8 @@ Measured directly via microbenchmarks (not spec sheets — see [`benchmarks/THEO
 ---
 
 ## Architecture & Memory Placement
+
+![The GPU holds hot experts and the static KV cache. The CPU handles cache misses and vision. NVMe supplies embedding rows on demand.](docs/images/placement.svg)
 
 `Qwen4-35B-A3B` (`qwen4exp`) is a 40-layer hybrid Mixture-of-Experts model: **30 GDN (linear attention) layers + 10 full-attention layers**, **256 routed experts (top-8 active = 3.125%)**, a **11.5 GB Per-Layer Embedding (PLE) n-gram table**, and a **BF16 vision projector**.
 
@@ -226,6 +237,7 @@ python3 scripts/run_gates_128k.py http://127.0.0.1:18701 qwen4-35b-a3b-uncensore
 │   ├── omarchy-local-ai-recipe.json   # Omarchy Local AI recipe entry (128K + Vision + Prometheus)
 │   ├── benchmark-config.json          # bench.py harness config for best-strata-128k-p3
 │   └── ceiling.json                   # Measured hardware roofline input for ceiling.py
+├── docs/images/                      # README illustrations and benchmark chart
 ├── docker/
 │   ├── strata-base/
 │   │   ├── Dockerfile                 # Base Strata container (Node 26 / Debian Trixie slim)
