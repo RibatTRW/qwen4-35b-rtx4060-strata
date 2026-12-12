@@ -1,0 +1,57 @@
+{
+  "name": "best-strata-128k-p3",
+  "base_url": "http://127.0.0.1:11435",
+  "model": "qwen4-35b-a3b-uncensored",
+  "launch": [
+    "bash",
+    "scripts/srv.sh",
+    "start",
+    "/tmp/qwen4-srv.pid",
+    "logs/best-p3.serve.log",
+    "--",
+    "env",
+    "XDG_CONFIG_HOME=/path/to/strata/xdg-config",
+    "STRATA_SM89_PERF=1",
+    "STRATA_ENGINE_NICE=0",
+    "STRATA_PREFILL_CPU_SHARE=auto",
+    "STRATA_PF_FUSE_INJECT=1",
+    "STRATA_CPU_IQ_ALL_EXACT1=1",
+    "/path/to/strata-control/bin/strata",
+    "serve",
+    "--config",
+    "configs/strata-profile.host.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11435",
+    "--offline"
+  ],
+  "stop": [
+    "bash",
+    "scripts/srv.sh",
+    "stop",
+    "/tmp/qwen4-srv.pid"
+  ],
+  "health_timeout_s": 180,
+  "concurrency": 1,
+  "prefill_lengths": [
+    4096,
+    16384
+  ],
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "temperature": 0.6,
+  "memory": {
+    "cap_gib": 28.5,
+    "probe": [
+      "bash",
+      "scripts/mem_tree.sh",
+      "/tmp/qwen4-srv.pid"
+    ],
+    "interval_s": 3
+  },
+  "require_ac": true
+}

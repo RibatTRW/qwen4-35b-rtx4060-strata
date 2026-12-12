@@ -1,0 +1,22 @@
+[Unit]
+Description=Strata Local Inference — Qwen4-35B-A3B-Uncensored (128K Static KV + DFlash2)
+After=network-online.target
+
+[Service]
+Type=simple
+Environment=XDG_CONFIG_HOME=%h/.local/share/strata/xdg-config
+Environment=STRATA_SM89_PERF=1
+Environment=STRATA_ENGINE_NICE=0
+Environment=STRATA_PREFILL_CPU_SHARE=auto
+Environment=STRATA_PF_FUSE_INJECT=1
+Environment=STRATA_CPU_IQ_ALL_EXACT1=1
+ExecStart=%h/.local/opt/strata-control/bin/strata serve --config %h/.config/strata/strata-profile.host.json --host 127.0.0.1 --port 11435 --offline
+ExecStartPost=/bin/bash -c 'for i in $(seq 1 180); do curl -sf http://127.0.0.1:11435/v1/models >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
+TimeoutStartSec=5m
+TimeoutStopSec=30s
+KillMode=control-group
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=default.target

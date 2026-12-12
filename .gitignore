@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.gguf
+*.pack
+*.bin
+*.strata
+*.log
+*.pid
+.DS_Store

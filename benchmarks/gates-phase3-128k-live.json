@@ -1,0 +1,74 @@
+{
+  "base": "http://127.0.0.1:18701",
+  "model": "qwen4-35b-a3b-uncensored",
+  "gate1_load": {
+    "pass": true,
+    "models": [
+      "qwen4-35b-a3b-uncensored"
+    ]
+  },
+  "gate2_chat": {
+    "pass": true,
+    "finish": "stop",
+    "content": "The capital of Japan is Tokyo.",
+    "ttft_s": 0.315
+  },
+  "gate3_reasoning": {
+    "pass": true,
+    "has_reasoning": true,
+    "reasoning_chars": 113,
+    "content_tail": "7 \u00d7 (20 + 3) = (17 \u00d7 20) + (17 \u00d7 3) = 340 + 51 = **391**\n\n**Step 2 \u2014 Add:**\n391 + 19 = **410**\n\n## Final answer\n\n**410**",
+    "decode_tps": 111.62
+  },
+  "gate4_tools": {
+    "pass": true,
+    "tool_calls": 1,
+    "final_content": "The exact badge code for **alice** is:\n\n**`XK94-BOMBAY-77`**"
+  },
+  "gate5a_60k_ctx": {
+    "pass": true,
+    "prompt_tokens": 56944,
+    "ttft_s": 27.314,
+    "prefill_tps": 2084.8,
+    "decode_tps": 87.31,
+    "retrieval": "3/3",
+    "gpu": "7485 MiB, 373 MiB, 81.93, 78.46 W"
+  },
+  "gate5b_115k_soak": {
+    "pass": true,
+    "prompt_tokens": 111408,
+    "cold_ttft_s": 57.457,
+    "cold_prefill_tps": 1939.0,
+    "cold_decode_tps": 84.52,
+    "retrieval": "3/3",
+    "codes": [
+      "9P9TCQFJ",
+      "3YHWC1MM",
+      "6PO3C9MP"
+    ],
+    "t2_ttft_s": 0.221,
+    "t2_ok": true,
+    "t3_pt": 111529,
+    "t3_decode_tps": 72.97,
+    "t3_ok": true,
+    "gpu": "7485 MiB, 373 MiB, 86.06, 80.33 W"
+  },
+  "gate6_speed": {
+    "pass": true,
+    "thinking_off_tps": 97.54,
+    "thinking_off_tokens": 2048,
+    "thinking_off_wall_s": 22.002,
+    "thinking_on_tps": 102.86,
+    "thinking_on_tokens": 2048,
+    "thinking_on_wall_s": 20.31
+  },
+  "telemetry": {
+    "gpu": "7485 MiB, 373 MiB, 86.89, 69.24 W",
+    "mem_gib": null
+  },
+  "all_pass": true,
+  "gate7_vision": {
+    "pass": true,
+    "content": "The image shows a blue square centered on a red background."
+  }
+}
