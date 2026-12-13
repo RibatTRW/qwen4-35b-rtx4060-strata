@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid GPU + CPU + NVMe Token Generation Flow</title>
+<defs>
+  <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#65ead0"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#92baff"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffcb80"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="960" height="410" rx="16" fill="#0c1626"/>
+<text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">How One Decode Step Flows Across Hardware</text>
+<text x="32" y="72" fill="#b5c5da" font-size="16">DFlash2 drafts up to 5 tokens in parallel; GPU and CPU split the 8 active routed experts while NVMe streams PLE rows.</text>
+
+<!-- Step 1: DFlash2 Drafter -->
+<rect x="32" y="102" width="184" height="176" rx="12" fill="#16253b" stroke="#c4a7ff" stroke-width="1.5"/>
+<text x="48" y="130" fill="#c4a7ff" font-size="13" font-weight="700">1. SPECULATIVE DRAFT</text>
+<text x="48" y="156" fill="#f3f7ff" font-size="19" font-weight="700">DFlash2 selq4</text>
+<line x1="48" y1="168" x2="200" y2="168" stroke="#334763" stroke-width="1"/>
+<text x="48" y="192" fill="#b5c5da" font-size="13">• Drafts up to 5 tokens</text>
+<text x="48" y="213" fill="#b5c5da" font-size="13">• ~1.66 ms / window</text>
+<text x="48" y="234" fill="#b5c5da" font-size="13">• 40.5K EN sub-vocab</text>
+<text x="48" y="255" fill="#b5c5da" font-size="13">• Only 357 MiB VRAM</text>
+
+<!-- Arrow 1 -> 2 -->
+<line x1="218" y1="190" x2="254" y2="190" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
+
+<!-- Step 2: Router & Split -->
+<rect x="260" y="102" width="166" height="176" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.5"/>
+<text x="276" y="130" fill="#65ead0" font-size="13" font-weight="700">2. LAYER ROUTER</text>
+<text x="276" y="156" fill="#f3f7ff" font-size="19" font-weight="700">Top-8 of 256</text>
+<line x1="276" y1="168" x2="410" y2="168" stroke="#334763" stroke-width="1"/>
+<text x="276" y="192" fill="#b5c5da" font-size="13">• 40 hybrid layers</text>
+<text x="276" y="213" fill="#b5c5da" font-size="13">• 30 GDN + 10 Attn</text>
+<text x="276" y="234" fill="#b5c5da" font-size="13">• Dense ops on GPU</text>
+<text x="276" y="255" fill="#b5c5da" font-size="13">• Static 128K KV</text>
+
+<!-- Split Arrows 2 -> 3a (GPU) and 3b (CPU) -->
+<path d="M 426 152 L 468 142" fill="none" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
+<path d="M 426 228 L 468 242" fill="none" stroke="#92baff" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+<!-- Step 3a: GPU Cache Hits -->
+<rect x="466" y="102" width="246" height="82" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.5"/>
+<text x="480" y="125" fill="#65ead0" font-size="12" font-weight="700">3A. GPU CACHE HITS (76–86%)</text>
+<text x="480" y="149" fill="#f3f7ff" font-size="15" font-weight="700">RTX 4060 · 1,825 Expert Slots</text>
+<text x="480" y="169" fill="#b5c5da" font-size="12.5">234 GB/s VRAM · ADAPT_FETCH=2</text>
+
+<!-- Step 3b: CPU Cache Misses -->
+<rect x="466" y="196" width="246" height="82" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.5"/>
+<text x="480" y="219" fill="#92baff" font-size="12" font-weight="700">3B. CPU CACHE MISSES (14–24%)</text>
+<text x="480" y="243" fill="#f3f7ff" font-size="15" font-weight="700">Ryzen 7 8C · AVX-512 Pool</text>
+<text x="480" y="263" fill="#b5c5da" font-size="12.5">52.3 GB/s DDR5 · EXACT1 kernel</text>
+
+<!-- Merge Arrows 3a/3b -> 4 -->
+<path d="M 712 142 L 748 176" fill="none" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
+<path d="M 712 242 L 748 206" fill="none" stroke="#92baff" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+<!-- Step 4: Exact Verification & Output -->
+<rect x="754" y="102" width="174" height="176" rx="12" fill="#16253b" stroke="#4ade80" stroke-width="1.5"/>
+<text x="768" y="130" fill="#4ade80" font-size="12.5" font-weight="700">4. VERIFY &amp; EMIT</text>
+<text x="768" y="156" fill="#f3f7ff" font-size="17" font-weight="700">Lossless Output</text>
+<line x1="768" y1="168" x2="914" y2="168" stroke="#334763" stroke-width="1"/>
+<text x="768" y="192" fill="#b5c5da" font-size="13">• Full 248K LM head</text>
+<text x="768" y="213" fill="#b5c5da" font-size="13">• CUDA graphs T=1..16</text>
+<text x="768" y="234" fill="#4ade80" font-size="14" font-weight="700">→ 111–119 tok/s</text>
+<text x="768" y="255" fill="#b5c5da" font-size="13">• 100% exact verify</text>
+
+<!-- Bottom Tier: NVMe Direct PLE + CPU Vision -->
+<rect x="32" y="302" width="440" height="84" rx="12" fill="#16253b" stroke="#ffcb80" stroke-width="1.5"/>
+<text x="48" y="326" fill="#ffcb80" font-size="12.5" font-weight="700">ON-DEMAND NVMe STREAMING (--ple-io direct)</text>
+<text x="48" y="350" fill="#f3f7ff" font-size="16" font-weight="700">10.73 GiB PLE Table (ple-IQ4_NL.gguf)</text>
+<text x="48" y="370" fill="#b5c5da" font-size="12.5">~61K rows/s direct from SSD · Never occupies host RAM or VRAM</text>
+
+<path d="M 343 302 L 343 282" fill="none" stroke="#ffcb80" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+<rect x="488" y="302" width="440" height="84" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.5"/>
+<text x="504" y="326" fill="#92baff" font-size="12.5" font-weight="700">OFFLOADED MULTIMODAL VISION (strata-vision)</text>
+<text x="504" y="350" fill="#f3f7ff" font-size="16" font-weight="700">mmproj-BF16 on 8 CPU Threads · 0 MiB VRAM</text>
+<text x="504" y="370" fill="#b5c5da" font-size="12.5">Encoded on CPU so 100% of VRAM stays dedicated to 128K text</text>
+</svg>
