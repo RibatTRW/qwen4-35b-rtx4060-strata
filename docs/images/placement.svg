@@ -10,7 +10,7 @@
 <text x="46" y="140" fill="#65ead0" font-size="21" font-weight="700">RTX 4060</text>
 <text x="46" y="174" fill="#f3f7ff" font-size="23" font-weight="700">8 GB VRAM</text>
 <rect x="46" y="191" width="260" height="1" rx="0" fill="#40516a"/>
-<text x="46" y="222" fill="#b5c5da" font-size="18" font-weight="400">1,828 cached experts</text>
+<text x="46" y="222" fill="#b5c5da" font-size="18" font-weight="400">1,825 cached experts</text>
 <text x="46" y="251" fill="#b5c5da" font-size="18" font-weight="400">Static 128K KV cache</text>
 <text x="46" y="280" fill="#b5c5da" font-size="18" font-weight="400">Dense weights + LM head</text>
 <text x="46" y="309" fill="#b5c5da" font-size="18" font-weight="400">DFlash2 drafter</text>

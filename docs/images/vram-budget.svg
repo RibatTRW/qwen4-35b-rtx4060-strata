@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 376" width="960" height="376" font-family="Arial, Helvetica, sans-serif">
+<title>RTX 4060 8 GB VRAM Budget Breakdown</title>
+<rect x="0" y="0" width="960" height="376" rx="16" fill="#0c1626"/>
+<text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">How a 35B Model Fits in 8 GB VRAM</text>
+<text x="32" y="72" fill="#b5c5da" font-size="16">Full 128K KV cache is pre-allocated at startup — VRAM stays flat at 7,485 MiB with 373 MiB free (0.0 MiB growth).</text>
+<rect x="32" y="102" width="896" height="44" rx="8" fill="#20314a"/>
+<rect x="32.0" y="102" width="161.5" height="44" rx="4" fill="#4da6ff"/>
+<text x="112.8" y="129" text-anchor="middle" fill="#09131f" font-size="13" font-weight="700">1.46 GiB</text>
+<rect x="195.5" y="102" width="41.7" height="44" rx="4" fill="#7c8cff"/>
+<rect x="239.2" y="102" width="82.0" height="44" rx="4" fill="#ffcb80"/>
+<text x="280.2" y="129" text-anchor="middle" fill="#09131f" font-size="13" font-weight="700">0.75 GiB</text>
+<rect x="323.2" y="102" width="37.2" height="44" rx="4" fill="#c4a7ff"/>
+<rect x="362.4" y="102" width="242.2" height="44" rx="4" fill="#65ead0"/>
+<text x="483.5" y="129" text-anchor="middle" fill="#09131f" font-size="13" font-weight="700">2.18 GiB</text>
+<rect x="606.6" y="102" width="242.2" height="44" rx="4" fill="#3e6487"/>
+<text x="727.6" y="129" text-anchor="middle" fill="#f3f7ff" font-size="13" font-weight="700">2.18 GiB</text>
+<rect x="850.7" y="102" width="75.3" height="44" rx="4" fill="#243a56"/>
+<text x="888.4" y="129" text-anchor="middle" fill="#f3f7ff" font-size="13" font-weight="700">Free</text>
+<rect x="32" y="166" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="46" y="182" width="12" height="12" rx="3" fill="#4da6ff"/>
+<text x="66" y="193" fill="#f3f7ff" font-size="15" font-weight="700">Dense Weights</text>
+<text x="306" y="193" text-anchor="end" fill="#4da6ff" font-size="15" font-weight="700">1.46 GiB</text>
+<text x="46" y="218" fill="#b5c5da" font-size="13">Attn, GDN, shared exp, routers</text>
+<rect x="336" y="166" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="350" y="182" width="12" height="12" rx="3" fill="#7c8cff"/>
+<text x="370" y="193" fill="#f3f7ff" font-size="15" font-weight="700">LM Head</text>
+<text x="610" y="193" text-anchor="end" fill="#7c8cff" font-size="15" font-weight="700">0.39 GiB</text>
+<text x="350" y="218" fill="#b5c5da" font-size="13">output.weight (Q6_K)</text>
+<rect x="640" y="166" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="654" y="182" width="12" height="12" rx="3" fill="#ffcb80"/>
+<text x="674" y="193" fill="#f3f7ff" font-size="15" font-weight="700">128K Static KV</text>
+<text x="914" y="193" text-anchor="end" fill="#ffcb80" font-size="15" font-weight="700">0.75 GiB</text>
+<text x="654" y="218" fill="#b5c5da" font-size="13">q4_0 rotated · 0.0 MiB growth</text>
+<rect x="32" y="250" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="46" y="266" width="12" height="12" rx="3" fill="#c4a7ff"/>
+<text x="66" y="277" fill="#f3f7ff" font-size="15" font-weight="700">DFlash2 Drafter</text>
+<text x="306" y="277" text-anchor="end" fill="#c4a7ff" font-size="15" font-weight="700">0.35 GiB</text>
+<text x="46" y="302" fill="#b5c5da" font-size="13">selq4 + 40.5K EN sub-vocab</text>
+<rect x="336" y="250" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="350" y="266" width="12" height="12" rx="3" fill="#65ead0"/>
+<text x="370" y="277" fill="#f3f7ff" font-size="15" font-weight="700">GPU Expert Cache</text>
+<text x="610" y="277" text-anchor="end" fill="#65ead0" font-size="15" font-weight="700">2.18 GiB</text>
+<text x="350" y="302" fill="#b5c5da" font-size="13">1,825 slots · 76–86% hit rate</text>
+<rect x="640" y="250" width="288" height="70" rx="10" fill="#16253b"/>
+<rect x="654" y="266" width="12" height="12" rx="3" fill="#3e6487"/>
+<text x="674" y="277" fill="#f3f7ff" font-size="15" font-weight="700">Graphs + Scratch</text>
+<text x="914" y="277" text-anchor="end" fill="#3e6487" font-size="15" font-weight="700">2.18 GiB</text>
+<text x="654" y="302" fill="#b5c5da" font-size="13">8 CUDA graphs (T=1..7, 16) + ctx</text>
+<rect x="32" y="324" width="896" height="26" rx="6" fill="#12283d"/>
+<text x="480" y="342" text-anchor="middle" fill="#65ead0" font-size="13" font-weight="700">Zero OOM guarantee: Static q4_0 KV + CPU-only Vision (0 MiB VRAM) + --vram-reserve-mib 256 leaves 373 MiB free at 111.5K context</text>
+</svg>
