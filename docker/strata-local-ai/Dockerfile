@@ -1,4 +1,4 @@
-FROM local/strata-q4-lite:0.1.77
+FROM local/strata-q4-lite:0.1.79
 
 COPY strata-vision /opt/strata/engine/strata-vision
 RUN chmod +x /opt/strata/engine/strata-vision

@@ -6,7 +6,7 @@
     "engine": "strata",
     "launch": {
       "backend": "nvidia",
-      "image": "local/strata-q4-lite:0.1.77-localai",
+      "image": "local/strata-q4-lite:0.1.79-localai",
       "entrypoint": "/opt/strata/entrypoint.sh",
       "args": [
         "--config",
@@ -51,17 +51,17 @@
         "host_ram_gb": 16,
         "disk_gb": 27
       },
-      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.77 CUDA 13 (128K static q4_0 KV, --prefill 4096, --vram-reserve-mib 256 [1,828 GPU expert slots], STRATA_SM89_PERF=1 STRATA_PREFILL_CPU_SHARE=auto STRATA_PF_FUSE_INJECT=1 STRATA_CPU_IQ_ALL_EXACT1=1, BF16 CPU vision encoder)."
+      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.79 CUDA 13 (v0.2.30, 128K static q4_0 KV, --prefill 4096, --vram-reserve-mib 256 [1,825 GPU expert slots], STRATA_SM89_PERF=1 STRATA_PREFILL_CPU_SHARE=auto STRATA_PF_FUSE_INJECT=1 STRATA_CPU_IQ_ALL_EXACT1=1, BF16 CPU vision encoder)."
     },
     "proof": [
       {
-        "at": "2026-12-11",
+        "at": "2026-12-13",
         "gates": "load chat reasoning tools context-57k context-111k speed vision",
         "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
         "on": "owner",
-        "prefill": 2085,
+        "prefill": 2114,
         "served": "qwen4-35b-a3b-uncensored",
-        "tps": 97.5
+        "tps": 111.4
       }
     ]
   }

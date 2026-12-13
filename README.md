@@ -2,7 +2,7 @@
 
 ![Strata and DFlash2 on an RTX 4060 laptop with 32 GB DDR5 and 128K context](docs/images/overview.svg)
 
-**[Quick start](#quick-start--reproduction)** · [Benchmark results](#headline-results) · [Memory placement](#architecture--memory-placement) · [Host profile](configs/strata-profile.host.json) · [Verification data](benchmarks/gates-phase3-128k-live.json)
+**[Quick start](#quick-start--reproduction)** · [Benchmark results](#headline-results) · [Memory placement](#architecture--memory-placement) · [Host profile](configs/strata-profile.host.json) · [Verification data](benchmarks/gates-strata-0.1.79-128k-live.json)
 
 Run **Qwen4-35B-A3B-Uncensored** locally with vision, reasoning and tool calling using [Strata](https://github.com/Niko1221/Strata) and [Omarchy Local AI](https://github.com/omacom/omarchy-local-ai). The GPU reserves the full 128K KV cache at startup. In the verification run, VRAM usage grew by **0.0 MiB** as the context filled.
 
@@ -10,9 +10,10 @@ Run **Qwen4-35B-A3B-Uncensored** locally with vision, reasoning and tool calling
 |---|---:|---:|
 | llama.cpp baseline · 32K | 33.17 tok/s | 28.66 GiB |
 | Strata Phase 2 · 128K | **96.86 tok/s** | 22.64 GiB |
-| Strata Phase 3 · 128K with vision and an active desktop | **85.6–97.5 tok/s** | ~22.9–24.8 GiB |
+| Strata Phase 3 · 128K with vision (`0.1.77`/`0.1.78`, active desktop) | **85.6–97.5 tok/s** | ~22.9–24.8 GiB |
+| **Strata `v0.2.30` (`0.1.79`) · 128K with vision (live Docker)** | **111.4–119.4 tok/s** | ~25.25 GiB (`17.94 GiB` RAM + `7.31 GiB` VRAM) |
 
-The Phase 3 setup reached **2,085 tok/s** on cold prefill and **208 ms** to first token on short prompts. See the [experiment log](benchmarks/EXPERIMENT_LOG.md) for the tuning history across 166 runs.
+The latest Strata `0.1.79` (`v0.2.30`) verification run reached **2,113.6 tok/s** on 57K cold prefill (**2,050.4 tok/s** at 111.5K), **111.35 / 119.36 tok/s** sustained 2,048-token decode (thinking OFF / ON), and **176 ms** warm multi-turn TTFT at 111.5K context. See the [experiment log](benchmarks/EXPERIMENT_LOG.md) for the tuning history across 166 runs.
 
 <details>
 <summary>Full table of contents</summary>
@@ -46,9 +47,11 @@ All hill-climb benchmarks were run on AC power (`performance` CPU governor) usin
 | Phase 1 Champion (`s08-minp05`, MTP `spec 4`) | Strata `0.1.77` | `AD-IQ4_XS` | 32K | `75.72 tok/s` | `88.0 tok/s` | `1,654 / 2,042 tok/s` | `240 ms` | `26.88 GiB` |
 | Phase 1 Production 64K (`s11-ctx64k`) | Strata `0.1.77` | `AD-IQ4_XS` | 64K | `72.06 tok/s` | `80.9 tok/s` | `1,619 / 2,030 tok/s` | `252 ms` | `26.88 GiB` |
 | Phase 2 Champion (`e02-conv-cache-spread`, DFlash2) | Strata `0.1.77` | `IQ3_S-RCO` | **128K static** | **`96.86 tok/s`** | **`129.0 tok/s`** | `1,529 / 1,879 tok/s` | `181 ms` | **`22.64 GiB`** |
-| **Phase 3 Champion (Live Production, Vision + 128K)** | **Strata `0.1.77` / `0.1.78`** | **`IQ3_S-RCO`** | **128K static** | **`85.6–97.5 tok/s`**\* | **`102.9–111.6 tok/s`** | **`1,683 / 2,085 tok/s`** | **`208 ms`** (`-14.9%` on 45-tok reads) | **`~22.9–24.8 GiB`** |
+| Phase 3 Champion (Live Production, Vision + 128K) | Strata `0.1.77` / `0.1.78` | `IQ3_S-RCO` | 128K static | `85.6–97.5 tok/s`\* | `102.9–111.6 tok/s` | `1,683 / 2,085 tok/s` | `208 ms` (`-14.9%` on 45-tok reads) | `~22.9–24.8 GiB` |
+| **Current Production (`v0.2.30`, Vision + 128K)** | **Strata `0.1.79`** | **`IQ3_S-RCO`** | **128K static** | **`111.4 tok/s`**† | **`119.4–127.7 tok/s`** | **`2,050 / 2,114 tok/s`** (111K / 57K) | **`176 ms`** (warm 111.5K T2) | **`~25.25 GiB`** (`17.94 GiB` container RSS) |
 
 \* *Phase 3 head-to-head runs were measured with an active desktop session (`firefox` + `Hyprland`) competing for CPU cores (`84.5 → 87.0 tok/s` mean on identical 6-prompt panel, `-14.9%` on 45-token prompt read latency, and `3.77×` faster warm 111.5K multi-turn TTFT: `0.833 s → 0.221 s`). On an idle host, decode reaches ~97–110 tok/s.*
+† *Strata `v0.2.30` (`0.1.79` control + `0.1.79` CUDA 13 engine) live Docker 7/7 gate run (`benchmarks/gates-strata-0.1.79-128k-live.json`): `111.35 tok/s` sustained 2,048-token decode (thinking OFF), `119.36 tok/s` (thinking ON), `127.67 tok/s` reasoning gate, `2,113.6 tok/s` 57K prefill, `2,050.4 tok/s` 111.5K prefill, `0.0 MiB` VRAM growth.*
 
 ---
 
@@ -131,18 +134,18 @@ Vision is offloaded entirely to the 8-core Zen 4 CPU (`"gpu": false, "threads": 
 
 ## 128K Production Verification (7/7 Gates)
 
-Verified on the live Docker container (`http://127.0.0.1:18701`) using [`scripts/run_gates_128k.py`](scripts/run_gates_128k.py) — full raw output in [`benchmarks/gates-phase3-128k-live.json`](benchmarks/gates-phase3-128k-live.json):
+Verified on the live `local/strata-q4-lite:0.1.79-localai` (`v0.2.30`) Docker container using [`scripts/run_gates_128k.py`](scripts/run_gates_128k.py) — full raw output in [`benchmarks/gates-strata-0.1.79-128k-live.json`](benchmarks/gates-strata-0.1.79-128k-live.json) (previous `0.1.77` baseline preserved in [`benchmarks/gates-phase3-128k-live.json`](benchmarks/gates-phase3-128k-live.json)):
 
-| Gate | Test | Result | Key Metrics |
+| Gate | Test | Result | Key Metrics (`Strata 0.1.79 / v0.2.30`) |
 |---|---|---:|---|
-| **Gate 1** | Model load & `/v1/models` | **PASS** | Ready in `19 s` (`1,827` GPU expert slots, `396 MiB` free VRAM) |
-| **Gate 2** | Basic chat (`T=0.0`, thinking OFF) | **PASS** | `0.315 s` TTFT, exact stop |
-| **Gate 3** | Reasoning (`enable_thinking: true`) | **PASS** | `111.62 tok/s` decode, valid reasoning trace + exact answer (`410`) |
+| **Gate 1** | Model load & `/v1/models` | **PASS** | `1,825` GPU expert slots, `373 MiB` free VRAM (`7,485 MiB` used) |
+| **Gate 2** | Basic chat (`T=0.0`, thinking OFF) | **PASS** | `0.302 s` TTFT, exact stop |
+| **Gate 3** | Reasoning (`enable_thinking: true`) | **PASS** | **`127.67 tok/s`** decode, valid reasoning trace + exact answer (`410`) |
 | **Gate 4** | OpenAI tool-call round-trip | **PASS** | Exact tool schema call + `XK94-BOMBAY-77` round-trip echo |
-| **Gate 5a** | 57K context needle retrieval (`56,944` tokens) | **PASS** | **3/3 exact needles**, **`2,084.8 tok/s`** cold prefill (`27.31 s`), `87.31 tok/s` decode, `373 MiB` free VRAM |
-| **Gate 5b** | **111.5K multi-turn soak** (`111,408 → 111,529` tokens, 3 turns) | **PASS** | **3/3 exact needles**, **`1,939.0 tok/s`** cold prefill (`57.46 s`), **`0.221 s` warm Turn-2 TTFT**, `72.97 tok/s` Turn-3 decode, **`373 MiB` free VRAM (0.0 MiB growth, zero OOM)** |
-| **Gate 6** | Sustained 2,048-token decode | **PASS** | Thinking OFF: **`97.54 tok/s`** · Thinking ON: **`102.86 tok/s`** |
-| **Gate 7** | Multimodal vision (`mmproj-BF16` on CPU) | **PASS** | Exact image description (`"The image shows a blue square centered on a red background."`) |
+| **Gate 5a** | 57K context needle retrieval (`56,944` tokens) | **PASS** | **3/3 exact needles**, **`2,113.6 tok/s`** cold prefill (`26.94 s`), **`99.90 tok/s`** decode, `373 MiB` free VRAM |
+| **Gate 5b** | **111.5K multi-turn soak** (`111,408 → 111,525` tokens, 3 turns) | **PASS** | **3/3 exact needles**, **`2,050.4 tok/s`** cold prefill (`54.34 s`), **`0.176 s` warm Turn-2 TTFT**, **`90.74 tok/s`** Turn-3 decode, **`373 MiB` free VRAM (0.0 MiB growth, zero OOM)** |
+| **Gate 6** | Sustained 2,048-token decode | **PASS** | Thinking OFF: **`111.35 tok/s`** · Thinking ON: **`119.36 tok/s`** (`81.7%` GPU expert hit rate) |
+| **Gate 7** | Multimodal vision (`mmproj-BF16` on CPU) | **PASS** | Exact image description (`"A blue square sits centered on a red background."`) |
 
 ---
 
@@ -169,7 +172,7 @@ Full chronological numbers for every wave and rejected experiment are in [`bench
 
 ### 1. Acquire Upstream Components
 
-1. **Install Strata** (`0.1.77` / `0.1.78` CUDA 13 engine + `strata-control` + `strata-vision`):
+1. **Install Strata** (`v0.2.30`: `strata-control 0.1.79` + `strata-q4-lite 0.1.79` CUDA 13 engine, which includes `strata-vision`):
    - Download from [Niko1221/Strata Releases](https://github.com/Niko1221/Strata/releases).
 2. **Download the model weights:**
    - **Quantized GGUF:** `Qwen4-35B-A3B-Uncensored-1.8-IQ3_S-RCO-layout-control.gguf` from [`aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF`](https://huggingface.co/aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF) (uncensored v1.8 by AtomicChat, GSQ-RCO layout from ISTA-DASLab).
@@ -208,11 +211,11 @@ A sanitized systemd user unit is also provided in [`systemd/strata-qwen4.service
 
 1. Build the base Strata container from [`docker/strata-base/`](docker/strata-base/) (placing your downloaded `strata-control` and `strata-q4-lite` engine directories in `control/` and `engine/`):
    ```bash
-   docker build -t local/strata-q4-lite:0.1.77 docker/strata-base/
+   docker build -t local/strata-q4-lite:0.1.79 docker/strata-base/
    ```
 2. Build the Omarchy Local AI compatibility layer from [`docker/strata-local-ai/`](docker/strata-local-ai/) (placing `strata-vision` from the Strata release alongside the Dockerfile):
    ```bash
-   docker build -t local/strata-q4-lite:0.1.77-localai docker/strata-local-ai/
+   docker build -t local/strata-q4-lite:0.1.79-localai docker/strata-local-ai/
    ```
    `patch_strata.py` patches Strata's control server to expose vLLM-compatible Prometheus metrics (`process_start_time_seconds`, monotonic in-flight `vllm:generation_tokens_total`, prefill token/time counters), fast `<1 ms` `/v1/messages` probe validation, and uvicorn-style access logs for Local AI's API source tracker.
 3. Merge [`configs/omarchy-local-ai-recipe.json`](configs/omarchy-local-ai-recipe.json) into `~/.local-ai/recipes.json` (adjusting `weights[0].path` to your model directory) and start it from Omarchy Local AI.
@@ -257,7 +260,8 @@ python3 scripts/run_gates_128k.py http://127.0.0.1:18701 qwen4-35b-a3b-uncensore
 │   ├── THEORY.md                      # Measured hardware inventory & theoretical ceilings
 │   ├── EXPERIMENT_LOG.md              # Complete 3-phase optimization log (Waves 1–7, S1–S4, A–L)
 │   ├── gates-phase2-128k.json         # Phase 2 128K verification results
-│   └── gates-phase3-128k-live.json    # Phase 3 live Docker 7/7 gate results (incl. Vision)
+│   ├── gates-phase3-128k-live.json    # Phase 3 (Strata 0.1.77) live Docker 7/7 gate results
+│   └── gates-strata-0.1.79-128k-live.json # Strata v0.2.30 (0.1.79) live Docker 7/7 gate results
 └── systemd/
     └── strata-qwen4.service           # Example systemd user unit
 ```

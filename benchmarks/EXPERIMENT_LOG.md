@@ -233,6 +233,17 @@
 - **Gate 7 (Vision):** PASS (`"The image shows a blue square centered on a red background."`).
 - **Live Docker `bench.py` parity (`live-docker-p3`):** `c1 = 81.77` (`[107.28, 83.87, 79.66, 79.36, 93.81, 76.67]`), `pp4k = 1,682.9`, `pp16k = 1,837.3`, `18.13 GiB` container RAM + `~6.7 GiB` VRAM (`6.0 GiB` free host RAM).
 
+---
+
+### 2026-12-13 — Strata `v0.2.30` (`0.1.79` Control + `0.1.79` CUDA 13 Engine) Live Qualification (`gates-strata-0.1.79-128k-live.json` — 7/7 ALL PASS)
+- **Upgrade:** Upgraded host `strata-control` (`0.1.78 → 0.1.79`), host `strata-q4-lite` CUDA 13 engine (`0.1.77 → 0.1.79`), and Docker images (`local/strata-q4-lite:0.1.79` and `local/strata-q4-lite:0.1.79-localai`) from upstream [Niko1221/Strata `v0.2.30`](https://github.com/Niko1221/Strata/releases/tag/v0.2.30). Verified `patch_strata.py` applies cleanly with self-test pass, Prometheus `/metrics` active, and `/v1/messages` empty-body probe rejected in `0.74 ms`.
+- **Gate 1–4 (Load / Chat / Reasoning / Tools):** ALL PASS (`1,825` GPU expert slots, `373 MiB` free VRAM, `0.302 s` chat TTFT, **`127.67 tok/s`** reasoning decode, `XK94-BOMBAY-77` exact tool echo).
+- **Gate 5a (57K Context Needle):** **3/3 exact needles** at `56,944` tokens, **`2,113.6 tok/s`** cold prefill (`26.94 s` TTFT), **`99.90 tok/s`** decode, `373 MiB` free VRAM.
+- **Gate 5b (111.5K Multi-Turn Soak):** **3/3 exact needles** at `111,408` tokens, **`2,050.4 tok/s`** cold prefill (`54.34 s` TTFT), **`122.46 tok/s`** cold decode, **`0.176 s` warm Turn 2 TTFT**, Turn 3 (`111,525` tokens) **`90.74 tok/s`**, **`373 MiB` free VRAM** (**0.0 MiB VRAM growth**, zero OOM).
+- **Gate 6 (Sustained 2,048-token Decode):** Thinking OFF **`111.35 tok/s`** (`19.10 s`), Thinking ON **`119.36 tok/s`** (`17.49 s`, `81.7%` GPU expert cache hit rate).
+- **Gate 7 (Vision):** PASS (`"A blue square sits centered on a red background."`), container RAM **`17.94 GiB`** (`+ 7.31 GiB` VRAM = **`25.25 GiB`** combined).
+
+
 
 
 
