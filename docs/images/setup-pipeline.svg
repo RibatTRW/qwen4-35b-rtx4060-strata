@@ -8,7 +8,7 @@
 <text x="46" y="118" fill="#65ead0" font-size="12" font-weight="700">STEP 1</text>
 <text x="46" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Download</text>
 <line x1="46" y1="156" x2="222" y2="156" stroke="#334763" stroke-width="1"/>
-<text x="46" y="180" fill="#b5c5da" font-size="13">Strata v0.2.30 (0.1.79)</text>
+<text x="46" y="180" fill="#b5c5da" font-size="13">Strata v0.2.32 (0.1.81 / .82)</text>
 <text x="46" y="202" fill="#b5c5da" font-size="13">IQ3_S-RCO GGUF (aimlapi)</text>
 <text x="46" y="224" fill="#b5c5da" font-size="13">DFlash2 drafter (RadixArk)</text>
 <text x="46" y="246" fill="#b5c5da" font-size="13">mmproj-BF16 (Unsloth)</text>
@@ -28,7 +28,7 @@
 <line x1="506" y1="156" x2="682" y2="156" stroke="#334763" stroke-width="1"/>
 <text x="506" y="180" fill="#b5c5da" font-size="13">Host: strata serve</text>
 <text x="506" y="202" fill="#b5c5da" font-size="13">  — or —</text>
-<text x="506" y="224" fill="#b5c5da" font-size="13">Docker: strata-q4-lite:0.1.79</text>
+<text x="506" y="224" fill="#b5c5da" font-size="13">Docker: strata-q4-lite:0.1.81</text>
 <text x="506" y="246" fill="#b5c5da" font-size="13">+ Local AI Prometheus patch</text>
 <line x1="700" y1="179" x2="718" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
 <rect x="722" y="92" width="204" height="174" rx="12" fill="#16253b" stroke="#4ade80" stroke-width="1.4"/>

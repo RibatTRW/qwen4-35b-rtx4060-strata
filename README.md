@@ -1,18 +1,19 @@
 # Qwen4-35B-A3B-Uncensored on an 8 GB RTX 4060
 
-![Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.30 and DFlash2](docs/images/overview.svg)
+![Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.32 and DFlash2](docs/images/overview.svg)
 
-**[Quick start](#quick-start--reproduction)** · **[Benchmarks](#performance-progression)** · **[How it fits in 8 GB](#how-it-fits-in-8-gb-vram)** · **[128K verification](#128k-production-verification-77-gates)** · **[Host profile](configs/strata-profile.host.json)** · **[Raw gate data](benchmarks/gates-strata-0.1.79-128k-live.json)**
+**[Quick start](#quick-start--reproduction)** · **[Benchmarks](#performance-progression)** · **[How it fits in 8 GB](#how-it-fits-in-8-gb-vram)** · **[128K verification](#128k-production-verification-77-gates)** · **[Host profile](configs/strata-profile.host.json)** · **[Raw gate data](benchmarks/gates-strata-0.1.81-128k-live.json)**
 
-Run **Qwen4-35B-A3B-Uncensored** locally with **128K context, reasoning, OpenAI tool calling, and multimodal vision** on an 8 GB laptop GPU using [Strata `v0.2.30` (`0.1.79`)](https://github.com/Niko1221/Strata) and [Omarchy Local AI](https://github.com/omacom/omarchy-local-ai). The GPU pre-allocates the full 128K KV cache at startup—across a 111.5K-token multi-turn soak, VRAM grew by **0.0 MiB**.
+Run **Qwen4-35B-A3B-Uncensored** locally with **128K context, reasoning, OpenAI tool calling, and multimodal vision** on an 8 GB laptop GPU using [Strata `v0.2.32` (`0.1.81` CUDA 13 engine + `0.1.82` control)](https://github.com/Niko1221/Strata) and [Omarchy Local AI](https://github.com/omacom/omarchy-local-ai). Using `STRATA_NATIVE_DENSE_ARENA=1` + `STRATA_ROPE_TABLE_SKIP=1`, the GPU reclaims ~575 MiB of fragmented VRAM to cache **`2,207` experts (`21.6%` of all 10,240 experts, up to `90.6%` live hit rate)** while pre-allocating the full 128K KV cache at startup—across a 111.5K-token multi-turn soak, VRAM grew by **0.0 MiB**.
 
 | Milestone | Decode speed | Cold prefill | Peak RAM + VRAM |
 |---|---:|---:|---:|
 | `llama.cpp` baseline · 32K | `33.17 tok/s` | `559 tok/s` | `28.66 GiB` |
 | Strata Phase 2 · 128K (`0.1.77`) | `96.86 tok/s` | `1,879 tok/s` | `22.64 GiB` |
-| **Strata `v0.2.30` (`0.1.79`) · 128K + Vision (live Docker)** | **`111.4–119.4 tok/s`** | **`2,114 tok/s`** | **`~25.25 GiB`** (`17.94 GiB` RAM + `7.31 GiB` VRAM) |
+| Strata `v0.2.30` (`0.1.79`) · 128K + Vision (live Docker) | `111.4–119.4 tok/s` | `2,114 tok/s` | `~25.25 GiB` (`17.94 GiB` RAM + `7.31 GiB` VRAM) |
+| **Strata `v0.2.32` (`0.1.81`) · 128K + Vision (live Docker)** | **`98.5 c1 / 111.3 2K / 134.7 reason`** | **`2,203 tok/s`** | **`~25.35 GiB`** (`18.04 GiB` RAM + `7.31 GiB` VRAM) |
 
-![Live 128K multi-turn soak animation showing context filling to 111.5K while RTX 4060 VRAM stays flat at 7,485 MiB](docs/images/soak-128k-demo.gif)
+![Live 128K multi-turn soak animation showing context filling to 111.5K while RTX 4060 VRAM stays flat at 7,489 MiB](docs/images/soak-128k-demo.gif)
 
 <details>
 <summary>Table of contents</summary>
@@ -37,9 +38,9 @@ Run **Qwen4-35B-A3B-Uncensored** locally with **128K context, reasoning, OpenAI 
 
 ## Performance Progression
 
-![Single-user decode speed rose from 33.17 tok/s on llama.cpp to 111.35–119.36 tok/s on Strata 0.1.79](docs/images/decode.svg)
+![Single-user decode speed rose from 33.17 tok/s on llama.cpp to 98.50 c1 / 111.29 sustained / 134.67 reasoning on Strata 0.1.81](docs/images/decode.svg)
 
-Every tuning wave was measured on AC power (`performance` CPU governor) using an interleaved **Control → Candidate → Control** protocol (`scripts/bench.py` + `scripts/queue.sh`) across **166 runs**, with token counts taken strictly from server `usage` stats (`stream_options: {"include_usage": true}`). See [`benchmarks/EXPERIMENT_LOG.md`](benchmarks/EXPERIMENT_LOG.md) for the complete log.
+Every tuning wave was measured on AC power (`performance` CPU governor) using an interleaved **Control → Candidate → Control** protocol (`scripts/bench.py` + `scripts/queue.sh`) across **200+ runs**, with token counts taken strictly from server `usage` stats (`stream_options: {"include_usage": true}`). See [`benchmarks/EXPERIMENT_LOG.md`](benchmarks/EXPERIMENT_LOG.md) for the complete log.
 
 | Configuration | Engine | Quant | Context | Decode | Reasoning / Sustained | Cold Prefill | TTFT | Peak Mem (RAM + VRAM) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -48,11 +49,13 @@ Every tuning wave was measured on AC power (`performance` CPU governor) using an
 | Phase 1 Champion (`s08-minp05`, MTP `spec 4`) | Strata `0.1.77` | `AD-IQ4_XS` | 32K | `75.72 tok/s` | `88.0 tok/s` | `1,654 / 2,042 tok/s` | `240 ms` | `26.88 GiB` |
 | Phase 1 Production 64K (`s11-ctx64k`) | Strata `0.1.77` | `AD-IQ4_XS` | 64K | `72.06 tok/s` | `80.9 tok/s` | `1,619 / 2,030 tok/s` | `252 ms` | `26.88 GiB` |
 | Phase 2 Champion (`e02-conv-cache-spread`, DFlash2) | Strata `0.1.77` | `IQ3_S-RCO` | **128K static** | `96.86 tok/s` | `129.0 tok/s` | `1,529 / 1,879 tok/s` | `181 ms` | `22.64 GiB` |
-| Phase 3 Champion (Live Docker, active desktop)\* | Strata `0.1.77`/`0.1.78` | `IQ3_S-RCO` | **128K static** | `85.6–97.5 tok/s` | `102.9–111.6 tok/s` | `1,683 / 2,085 tok/s` | `208 ms` | `~22.9–24.8 GiB` |
-| **Current Production (`v0.2.30`, Live Docker + Vision)**† | **Strata `0.1.79`** | **`IQ3_S-RCO`** | **128K static** | **`111.35 tok/s`** | **`119.4–127.7 tok/s`** | **`2,050 / 2,114 tok/s`** | **`176 ms`** (warm 111.5K) | **`~25.25 GiB`** (`17.94 GiB` RSS) |
+| Phase 3 Live Docker (`live-docker-p3`)\* | Strata `0.1.77` | `IQ3_S-RCO` | **128K static** | `81.77 tok/s` | `97.5–111.6 tok/s` | `1,683 / 2,085 tok/s` | `238 ms` | `~24.8 GiB` |
+| Phase 3 Production (`v0.2.30`, Live Docker + Vision)† | Strata `0.1.79` | `IQ3_S-RCO` | **128K static** | `111.35 tok/s` (2K) | `119.4–127.7 tok/s` | `2,050 / 2,114 tok/s` | `176 ms` (warm 111.5K) | `~25.25 GiB` (`17.94 GiB` RSS) |
+| **Current Production (`v0.2.32`, Live Docker + Vision)**‡ | **Strata `0.1.81`** | **`IQ3_S-RCO`** | **128K static** | **`98.50 c1 / 102.7 2K`** | **`111.3–134.7 tok/s`** | **`1,999 / 2,203 tok/s`** | **`205 ms`** (warm 111.5K) | **`~25.35 GiB`** (`18.04 GiB` RSS) |
 
-\* *Phase 3 head-to-head runs were measured with an active desktop session (`firefox` + `Hyprland`) competing for CPU cores (`-14.9%` on 45-tok reads, `3.77×` faster warm 111.5K TTFT).*  
-† *Strata `v0.2.30` (`0.1.79` control + `0.1.79` CUDA 13 engine) live Docker 7/7 gate run ([`gates-strata-0.1.79-128k-live.json`](benchmarks/gates-strata-0.1.79-128k-live.json)): `111.35 tok/s` sustained 2,048-token decode (thinking OFF), `119.36 tok/s` (thinking ON), `127.67 tok/s` reasoning gate, `2,113.6 tok/s` 57K cold prefill, `2,050.4 tok/s` 111.5K cold prefill, `0.0 MiB` VRAM growth.*
+\* *Phase 3 `live-docker-p3` (`bench.py`, thinking OFF) was measured on an active desktop session (`81.77 tok/s` c1 median, `1,683 / 1,837 tok/s` 4K/16K prefill).*  
+† *Strata `v0.2.30` (`0.1.79`) live Docker 7/7 gate run ([`gates-strata-0.1.79-128k-live.json`](benchmarks/gates-strata-0.1.79-128k-live.json)): `111.35 tok/s` sustained 2K decode (OFF), `119.36 tok/s` (ON), `127.67 tok/s` reasoning gate, `2,113.6 tok/s` 57K prefill, `2,050.4 tok/s` 111.5K prefill, `1,825` GPU expert slots.*  
+‡ *Strata `v0.2.32` (`0.1.82` control + `0.1.81` CUDA 13 unified engine) live Docker (`live-docker-0181` + [`gates-strata-0.1.81-128k-live.json`](benchmarks/gates-strata-0.1.81-128k-live.json), with Superwhisper holding 871 MiB VRAM): **`98.50 tok/s`** `bench.py` c1 median (**+20.5%** vs `live-docker-p3`, code peak **`123.54 tok/s`**), **`1,999.3 / 2,202.8 tok/s`** 4K/16K prefill, **`2,197.4 tok/s`** 57K cold prefill, **`2,078.4 tok/s`** 111.5K cold prefill, **`134.67 tok/s`** reasoning gate, **`2,207` GPU expert slots** (`86.7–90.6%` hit rate), **`0.0 MiB` VRAM growth**. In apples-to-apples 3×3 interleaved host H2H (Wave R), `0.1.81` beat `0.1.79` on every run (`+3.3%` median / `+7.3%` peak decode, `-8.7%` TTFT, `+3.5%` pp4k, `-8.3%` startup, `+465` GPU expert slots).*
 
 ---
 
@@ -68,9 +71,9 @@ Instead of squeezing everything into VRAM—or offloading everything slowly to R
 
 ### Inside the 8 GB VRAM Budget
 
-Switching from `AD-IQ4_XS` (21.7 GB trunk) to **`IQ3_S-RCO`** (16.1 GB trunk) and replacing the MTP drafter (`702 MiB` VRAM) with **DFlash2 `selq4`** (`357 MiB` VRAM) unlocked a **2.75× larger GPU expert cache** (`666 → 1,825` slots = **17.8% of all 10,240 experts resident in VRAM**), driving live GPU expert hit rates to **76.5–86.2%**.
+Switching from `AD-IQ4_XS` (21.7 GB trunk) to **`IQ3_S-RCO`** (16.1 GB trunk), replacing the MTP drafter (`702 MiB` VRAM) with **DFlash2 `selq4`** (`357 MiB` VRAM), and enabling **`STRATA_NATIVE_DENSE_ARENA=1` + `STRATA_ROPE_TABLE_SKIP=1`** in Strata `v0.2.32` (reclaiming `~575 MiB` of 2 MiB cuAlloc fragmentation + RoPE table) unlocked a **3.31× larger GPU expert cache** (`666 → 1,825 → 2,207` slots = **21.6% of all 10,240 experts resident in 8 GB VRAM**), driving live GPU expert hit rates to **86.7–90.6%**.
 
-![Exact RTX 4060 8 GB VRAM budget showing 1.46 GiB dense, 0.39 GiB LM head, 0.75 GiB static 128K KV, 0.35 GiB DFlash2, 2.18 GiB expert cache, 2.18 GiB CUDA graphs, and 373 MiB free](docs/images/vram-budget.svg)
+![Exact RTX 4060 8 GB VRAM budget showing 1.27 GiB dense arena slab, 0.39 GiB LM head, 0.75 GiB static 128K KV, 0.35 GiB DFlash2, 2.63 GiB expert cache (2,207 slots), CUDA graphs, and 370 MiB free](docs/images/vram-budget.svg)
 
 ### How One Decode Step Flows
 
@@ -81,13 +84,13 @@ Switching from `AD-IQ4_XS` (21.7 GB trunk) to **`IQ3_S-RCO`** (16.1 GB trunk) an
 
 | Tier | Component | Size | Quant / Format | Role |
 |---|---|---:|---|---|
-| **RTX 4060 VRAM** (`7,485 MiB` used, `373 MiB` free) | Dense per-layer weights (attn, GDN, shared exp, routers, PLE proj) | `1.46 GiB` | Q4_K / Q5_K / Q6_K / Q8_0 / BF16 | 100% GPU resident |
+| **RTX 4060 VRAM** (`7,489 MiB` used, `370 MiB` free) | Dense per-layer weights (`STRATA_NATIVE_DENSE_ARENA=1` contiguous slab) | `1.27 GiB` | Q4_K / Q5_K / Q6_K / Q8_0 / BF16 | 100% GPU resident (490 matrices, `-543 MiB` cuAlloc waste) |
 | **RTX 4060 VRAM** | LM head (`output.weight`) | `0.39 GiB` | `Q6_K` | 100% GPU resident |
 | **RTX 4060 VRAM** | **Static 128K KV cache** (10 full-attn layers, Hadamard-rotated) | `~0.75 GiB` | `q4_0` | Pre-allocated at startup → **0.0 MiB growth, impossible to OOM mid-turn** |
-| **RTX 4060 VRAM** | **DFlash2 `selq4`** parallel block-diffusion drafter + EN draft vocab | `0.35 GiB` | `Q4_0` + `Q4_0` selector codebooks | Drafts up to 5 tokens in 1 pass (`~1.66 ms/window`) |
-| **RTX 4060 VRAM** | **Adaptive GPU Expert Cache (`1,825` slots)** | `2.18 GiB` | `IQ3_S` / `IQ3_XXS` / `IQ2` | Static hot experts (`expert-profile-40x256.bin`) + dynamic `ADAPT_FETCH=2` → **76–86% hit rate** |
-| **RTX 4060 VRAM** | CUDA graphs (8 graphs: `T=1..7, 16`) + scratchpad | `~2.18 GiB` | Runtime | Eliminates kernel launch overhead |
-| **Host DDR5 RAM** (`17.94 GiB` container RSS) | Routed experts (~82% remainder) + `token_embd.weight` + prompt/conv caches + CPU vision | `~14–18 GiB` | Pinned host RAM + mmap | 8-core AVX-512 Zen 4 pool computes GPU-cache misses in parallel; `strata-vision` runs BF16 vision at **0 MiB VRAM** |
+| **RTX 4060 VRAM** | **DFlash2 `selq4`** parallel block-diffusion drafter + EN draft vocab | `0.35 GiB` | `Q4_0` + `Q4_0` selector codebooks | Drafts up to 5 tokens in 1 pass (`~1.66 ms/window`, `STRATA_DF2_KV_FUSE=1`) |
+| **RTX 4060 VRAM** | **Adaptive GPU Expert Cache (`2,207` slots)** | `2.63 GiB` | `IQ3_S` / `IQ3_XXS` / `IQ2` | Static hot experts (`expert-profile-40x256.bin`) + dynamic `ADAPT_FETCH=2` → **86.7–90.6% hit rate** |
+| **RTX 4060 VRAM** | CUDA graphs (8 graphs: `T=1..7, 16`) + scratchpad | `~1.92 GiB` | Runtime | Eliminates kernel launch overhead |
+| **Host DDR5 RAM** (`18.04 GiB` container RSS) | Routed experts (~78% remainder) + `token_embd.weight` + prompt/conv caches + CPU vision | `~14–18 GiB` | Pinned host RAM + mmap | 8-core AVX-512 Zen 4 pool computes GPU-cache misses in parallel; `strata-vision` runs BF16 vision at **0 MiB VRAM** |
 | **NVMe SSD** | PLE n-gram table (`ple-IQ4_NL.gguf`) | `10.73 GiB` | `IQ4_NL` | Streamed on demand via direct NVMe I/O (not held in RAM) |
 
 </details>
@@ -98,18 +101,18 @@ Switching from `AD-IQ4_XS` (21.7 GB trunk) to **`IQ3_S-RCO`** (16.1 GB trunk) an
 
 ![128K production verification scorecard showing all 7 gates passing and 309x faster warm multi-turn TTFT](docs/images/gates-128k.svg)
 
-Verified live on `local/strata-q4-lite:0.1.79-localai` (`v0.2.30`) using [`scripts/run_gates_128k.py`](scripts/run_gates_128k.py). Raw JSON outputs: [`benchmarks/gates-strata-0.1.79-128k-live.json`](benchmarks/gates-strata-0.1.79-128k-live.json) (previous `0.1.77` baseline in [`benchmarks/gates-phase3-128k-live.json`](benchmarks/gates-phase3-128k-live.json)).
+Verified live on `local/strata-q4-lite:0.1.81-localai` (`v0.2.32`) using [`scripts/run_gates_128k.py`](scripts/run_gates_128k.py). Raw JSON outputs: [`benchmarks/gates-strata-0.1.81-128k-live.json`](benchmarks/gates-strata-0.1.81-128k-live.json) (previous `0.1.79` baseline in [`benchmarks/gates-strata-0.1.79-128k-live.json`](benchmarks/gates-strata-0.1.79-128k-live.json)).
 
-| Gate | Test | Result | Key Metrics (`Strata 0.1.79 / v0.2.30`) |
+| Gate | Test | Result | Key Metrics (`Strata 0.1.81 / v0.2.32`) |
 |---|---|---:|---|
-| **Gate 1** | Model load & `/v1/models` | **PASS** | `1,825` GPU expert slots, `373 MiB` free VRAM (`7,485 MiB` used) |
-| **Gate 2** | Basic chat (`T=0.0`, thinking OFF) | **PASS** | `0.302 s` TTFT, exact stop |
-| **Gate 3** | Reasoning (`enable_thinking: true`) | **PASS** | **`127.67 tok/s`** decode, valid reasoning trace + exact answer (`410`) |
+| **Gate 1** | Model load & `/v1/models` | **PASS** | **`2,207` GPU expert slots** (`21.6%` of 10,240), `370 MiB` free VRAM (`7,489 MiB` used) |
+| **Gate 2** | Basic chat (`T=0.0`, thinking OFF) | **PASS** | `0.282–0.350 s` TTFT, exact stop |
+| **Gate 3** | Reasoning (`enable_thinking: true`) | **PASS** | **`134.67 tok/s`** decode (+5.5% vs `0.1.79`), valid reasoning trace + exact answer (`410`) |
 | **Gate 4** | OpenAI tool-call round-trip | **PASS** | Exact tool schema call + `XK94-BOMBAY-77` round-trip echo |
-| **Gate 5a** | 57K context needle retrieval (`56,944` tokens) | **PASS** | **3/3 exact needles**, **`2,113.6 tok/s`** cold prefill (`26.94 s`), **`99.90 tok/s`** decode |
-| **Gate 5b** | **111.5K multi-turn soak** (`111,408 → 111,525` tokens, 3 turns) | **PASS** | **3/3 exact needles**, **`2,050.4 tok/s`** cold prefill (`54.34 s`), **`0.176 s` warm Turn-2 TTFT**, **`90.74 tok/s`** Turn-3 decode, **`0.0 MiB` VRAM growth** |
-| **Gate 6** | Sustained 2,048-token decode | **PASS** | Thinking OFF: **`111.35 tok/s`** · Thinking ON: **`119.36 tok/s`** (`81.7%` GPU expert hit rate) |
-| **Gate 7** | Multimodal vision (`mmproj-BF16` on CPU) | **PASS** | Exact image description (`"A blue square sits centered on a red background."`), `0 MiB` VRAM |
+| **Gate 5a** | 57K context needle retrieval (`56,944` tokens) | **PASS** | **3/3 exact needles**, **`2,197.4 tok/s`** cold prefill (`25.91 s`), **`104.07 tok/s`** decode |
+| **Gate 5b** | **111.5K multi-turn soak** (`111,408 → 111,521` tokens, 3 turns) | **PASS** | **3/3 exact needles**, **`2,078.4 tok/s`** cold prefill (`53.60 s`), **`0.205 s` warm Turn-2 TTFT** (`261×` faster), **`0.0 MiB` VRAM growth** |
+| **Gate 6** | Sustained 2,048-token decode | **PASS** | Thinking OFF: **`102.69 tok/s`** · Thinking ON: **`111.29 tok/s`** (**`86.7–88.9%`** GPU expert hit rate) |
+| **Gate 7** | Multimodal vision (`mmproj-BF16` on CPU) | **PASS** | Exact image description (`"A blue square sits in the center of a red background."`) in **`0.60 s`**, `0 MiB` VRAM |
 
 ---
 
@@ -170,6 +173,13 @@ Canonical configs live in [`configs/strata-profile.host.json`](configs/strata-pr
 | `STRATA_PREFILL_CPU_SHARE` | `auto` | Restores hybrid CPU+GPU prefill sharing without triggering low-RAM chunk clamping (`2.5×` prefill recovery in Wave B). |
 | `STRATA_PF_FUSE_INJECT` | `1` | Fuses prefill hot-cache injection; beat both controls across **all four** metrics with 0 MiB extra memory (`i03`). |
 | `STRATA_CPU_IQ_ALL_EXACT1` | `1` | Uses exact-1-token CPU IQ dequantization path on AVX-512; beat both controls on `c1`, `pp4k`, and `pp16k` with 0 MiB extra memory (`k02`). |
+| `STRATA_NATIVE_DENSE_ARENA` | `1` | **Phase 4 (`0.1.81`) breakthrough:** Packs all 490 dense projection matrices into 1 contiguous `1,303.7 MiB` VRAM slab (`-543 MiB` cuAlloc granule waste → `+444` GPU expert slots, 100% lossless, Wave M). |
+| `STRATA_ROPE_TABLE_SKIP` | `1` | Omits the `32 MiB` RoPE lookup table (on-the-fly RoPE, `+26` more GPU expert slots → `2,207+` total; beat controls in Waves M & N; verified 3/3 exact needles at 57K & 111.5K). |
+| `STRATA_HC_SOA128` | `1` | Repacks 160 HC `Q8_0` matrices in-place to SoA128 (`+0.0 MiB` VRAM); beat controls in Waves O & P. |
+| `STRATA_PF_R16` | `1` | Zero-VRAM scaled FP16 prefill residual from layer 1; `+2.5%` pp4k and `+3.7%` pp16k (`p03`). |
+| `STRATA_DF2_KV_FUSE` | `1` | Fused DFlash2 KV kernel; beat both controls in Wave Q (`q01`). |
+| `STRATA_QSA_SPLIT_FUSE_Q8` | `1` | Fused Q8 QSA split-attention kernel; 4/4 sweep over controls in Wave Q (`q02`). |
+| `STRATA_ROUTER_FUSED` | `1` | Fused MoE router kernel; 3/3 sweep over controls in Wave Q (`q03`). |
 | `STRATA_METRICS_FORMAT` | `prometheus` | Added by [`docker/strata-local-ai/patch_strata.py`](docker/strata-local-ai/patch_strata.py) so Omarchy Local AI scrapes vLLM-compatible Prometheus metrics while Strata's browser Monitor tab still gets JSON. |
 
 </details>
@@ -182,7 +192,7 @@ Canonical configs live in [`configs/strata-profile.host.json`](configs/strata-pr
 
 ### 1. Acquire Upstream Components
 
-1. **Install Strata** (`v0.2.30`: `strata-control 0.1.79` + `strata-q4-lite 0.1.79` CUDA 13 engine, which bundles `strata-vision`):
+1. **Install Strata** (`v0.2.32`: `strata-control 0.1.82` + `strata-q4-lite 0.1.81` CUDA 13 unified engine, which bundles `strata-vision`):
    - Download from [Niko1221/Strata Releases](https://github.com/Niko1221/Strata/releases).
 2. **Download the model weights:**
    - **Quantized GGUF:** `Qwen4-35B-A3B-Uncensored-1.8-IQ3_S-RCO-layout-control.gguf` from [`aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF`](https://huggingface.co/aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF).
@@ -210,6 +220,13 @@ STRATA_ENGINE_NICE=0 \
 STRATA_PREFILL_CPU_SHARE=auto \
 STRATA_PF_FUSE_INJECT=1 \
 STRATA_CPU_IQ_ALL_EXACT1=1 \
+STRATA_NATIVE_DENSE_ARENA=1 \
+STRATA_ROPE_TABLE_SKIP=1 \
+STRATA_HC_SOA128=1 \
+STRATA_PF_R16=1 \
+STRATA_DF2_KV_FUSE=1 \
+STRATA_QSA_SPLIT_FUSE_Q8=1 \
+STRATA_ROUTER_FUSED=1 \
   /path/to/strata-control/bin/strata serve \
     --config configs/strata-profile.host.json \
     --host 127.0.0.1 \
@@ -220,8 +237,8 @@ STRATA_CPU_IQ_ALL_EXACT1=1 \
 **Option B — Docker / Omarchy Local AI** (place `strata-control` and `strata-q4-lite` engine directories into `docker/strata-base/control/` and `engine/`, and `strata-vision` in `docker/strata-local-ai/`):
 
 ```bash
-docker build -t local/strata-q4-lite:0.1.79 docker/strata-base/
-docker build -t local/strata-q4-lite:0.1.79-localai docker/strata-local-ai/
+docker build -t local/strata-q4-lite:0.1.81 docker/strata-base/
+docker build -t local/strata-q4-lite:0.1.81-localai docker/strata-local-ai/
 ```
 
 `patch_strata.py` patches Strata's control server to expose vLLM-compatible Prometheus metrics (`process_start_time_seconds`, monotonic in-flight `vllm:generation_tokens_total`, prefill token/time counters), fast `<1 ms` `/v1/messages` probe validation, and uvicorn-style access logs for Local AI's API source tracker. Merge [`configs/omarchy-local-ai-recipe.json`](configs/omarchy-local-ai-recipe.json) into `~/.local-ai/recipes.json` (adjusting `weights[0].path`) and start it from Omarchy Local AI.
@@ -244,7 +261,7 @@ Measured directly via microbenchmarks (not spec sheets — see [`benchmarks/THEO
 | **CPU** | AMD Ryzen 7 8845HS (8C / 16T Zen 4, AVX-512 + VNNI + BF16) | Peak DDR5 read at **8 threads: `52.33 GB/s`** (16T SMT drops `-21.6%` to `41.00 GB/s`) |
 | **RAM** | 32 GB DDR5 (`30.63 GiB` usable) | `17.94 GiB` container RSS under load (`~6 GiB` free host RAM) |
 | **GPU** | NVIDIA GeForce RTX 4060 Laptop GPU (`AD107M`, `sm_89`, 8,188 MiB VRAM, 140 W TGP) | **`234.40 GB/s`** D2D VRAM bandwidth · **`32.32 TFLOPS`** FP16 Tensor Core GEMM · **`12.23 / 12.30 GB/s`** PCIe Gen4 H2D/D2H |
-| **Driver / CUDA** | NVIDIA `620.85.02`, CUDA `13.5` UMD | CUDA 13 engine build of Strata (`0.1.79`) |
+| **Driver / CUDA** | NVIDIA `620.85.02`, CUDA `13.5` UMD | CUDA 13 unified engine build of Strata (`0.1.81` / `v0.2.32`) |
 | **NVMe SSD** | Micron 2400 1 TB PCIe Gen4 NVMe | `~3.05 GB/s` sequential read · Direct I/O (`--ple-io direct`) ~61K PLE rows/s |
 
 ---
@@ -258,7 +275,7 @@ Measured directly via microbenchmarks (not spec sheets — see [`benchmarks/THEO
 ├── configs/
 │   ├── strata-profile.host.json           # Standalone host Strata profile
 │   ├── strata-profile.container.json      # Containerized Strata profile (with BF16 CPU vision)
-│   ├── omarchy-local-ai-recipe.json       # Omarchy Local AI recipe entry (Strata 0.1.79 + 128K + Vision)
+│   ├── omarchy-local-ai-recipe.json       # Omarchy Local AI recipe entry (Strata 0.1.81 + 128K + Vision)
 │   ├── benchmark-config.json              # bench.py harness config for best-strata-128k-p3
 │   └── ceiling.json                       # Measured hardware roofline input for ceiling.py
 ├── docs/images/
@@ -290,7 +307,8 @@ Measured directly via microbenchmarks (not spec sheets — see [`benchmarks/THEO
 │   ├── EXPERIMENT_LOG.md                  # Complete optimization log (Waves 1–7, S1–S4, A–L, 0.1.79)
 │   ├── gates-phase2-128k.json             # Phase 2 128K verification results
 │   ├── gates-phase3-128k-live.json        # Phase 3 (Strata 0.1.77) live Docker 7/7 gate results
-│   └── gates-strata-0.1.79-128k-live.json # Strata v0.2.30 (0.1.79) live Docker 7/7 gate results
+│   ├── gates-strata-0.1.79-128k-live.json # Strata v0.2.30 (0.1.79) live Docker 7/7 gate results
+│   └── gates-strata-0.1.81-128k-live.json # Strata v0.2.32 (0.1.81) live Docker 7/7 gate results
 └── systemd/
     └── strata-qwen4.service               # Example systemd user unit
 ```

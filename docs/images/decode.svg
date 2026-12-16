@@ -1,44 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Arial, Helvetica, sans-serif">
 <title>Single-user decode speed progression</title>
-<rect x="0" y="0" width="960" height="412" rx="16" fill="#0c1626"/>
+<rect x="0" y="0" width="960" height="460" rx="16" fill="#0c1626"/>
 <text x="32" y="46" fill="#f3f7ff" font-size="25" font-weight="700">Decode Speed Progression</text>
 <text x="928" y="45" text-anchor="end" fill="#b5c5da" font-size="16">Tokens / second (higher is better)</text>
+
 <text x="32" y="103" fill="#f3f7ff" font-size="17" font-weight="400">llama.cpp default</text>
-<text x="278" y="103" fill="#b5c5da" font-size="15">32K</text>
-<rect x="328" y="84" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="84" width="116.4" height="24" rx="5" fill="#92baff"/>
-<text x="862" y="103" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">33.17</text>
+<text x="282" y="103" fill="#b5c5da" font-size="15">32K</text>
+<rect x="332" y="84" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="84" width="106.6" height="24" rx="5" fill="#92baff"/>
+<text x="860" y="103" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">33.17</text>
 <text x="928" y="102" text-anchor="end" fill="#92baff" font-size="14" font-weight="700">1.00×</text>
+
 <text x="32" y="151" fill="#f3f7ff" font-size="17" font-weight="400">llama.cpp tuned (MTP)</text>
-<text x="278" y="151" fill="#b5c5da" font-size="15">32K</text>
-<rect x="328" y="132" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="132" width="141.7" height="24" rx="5" fill="#92baff"/>
-<text x="862" y="151" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">40.39</text>
+<text x="282" y="151" fill="#b5c5da" font-size="15">32K</text>
+<rect x="332" y="132" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="132" width="129.8" height="24" rx="5" fill="#92baff"/>
+<text x="860" y="151" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">40.39</text>
 <text x="928" y="150" text-anchor="end" fill="#92baff" font-size="14" font-weight="700">1.22×</text>
+
 <text x="32" y="199" fill="#f3f7ff" font-size="17" font-weight="400">Strata 0.1.77 · Phase 1</text>
-<text x="278" y="199" fill="#b5c5da" font-size="15">32K</text>
-<rect x="328" y="180" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="180" width="265.6" height="24" rx="5" fill="#65ead0"/>
-<text x="862" y="199" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">75.72</text>
+<text x="282" y="199" fill="#b5c5da" font-size="15">32K</text>
+<rect x="332" y="180" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="180" width="243.4" height="24" rx="5" fill="#65ead0"/>
+<text x="860" y="199" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">75.72</text>
 <text x="928" y="198" text-anchor="end" fill="#65ead0" font-size="14" font-weight="700">2.28×</text>
-<text x="32" y="247" fill="#f3f7ff" font-size="17" font-weight="400">Strata 0.1.77 · Phase 2</text>
-<text x="278" y="247" fill="#b5c5da" font-size="15">128K</text>
-<rect x="328" y="228" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="228" width="339.8" height="24" rx="5" fill="#65ead0"/>
-<text x="862" y="247" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">96.86</text>
-<text x="928" y="246" text-anchor="end" fill="#65ead0" font-size="14" font-weight="700">2.92×</text>
-<text x="32" y="295" fill="#f3f7ff" font-size="17" font-weight="700">Strata 0.1.79 · Thinking OFF*</text>
-<text x="278" y="295" fill="#b5c5da" font-size="15">128K</text>
-<rect x="328" y="276" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="276" width="390.6" height="24" rx="5" fill="#ffcb80"/>
-<text x="862" y="295" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">111.35</text>
-<text x="928" y="294" text-anchor="end" fill="#ffcb80" font-size="14" font-weight="700">3.36×</text>
-<text x="32" y="343" fill="#f3f7ff" font-size="17" font-weight="700">Strata 0.1.79 · Thinking ON*</text>
-<text x="278" y="343" fill="#b5c5da" font-size="15">128K</text>
-<rect x="328" y="324" width="456" height="24" rx="5" fill="#20314a"/>
-<rect x="328" y="324" width="418.7" height="24" rx="5" fill="#ffcb80"/>
-<text x="862" y="343" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">119.36</text>
-<text x="928" y="342" text-anchor="end" fill="#ffcb80" font-size="14" font-weight="700">3.60×</text>
-<line x1="32" y1="368" x2="928" y2="368" stroke="#334763" stroke-width="1"/>
-<text x="32" y="392" fill="#b5c5da" font-size="14">* Strata 0.1.79 (v0.2.30) live Docker 2,048-token sustained gates (with CPU vision enabled); earlier bars are bench.py c1 medians.</text>
+
+<text x="32" y="247" fill="#f3f7ff" font-size="17" font-weight="400">Strata 0.1.77 · Live Docker</text>
+<text x="282" y="247" fill="#b5c5da" font-size="15">128K</text>
+<rect x="332" y="228" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="228" width="262.8" height="24" rx="5" fill="#65ead0"/>
+<text x="860" y="247" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">81.77</text>
+<text x="928" y="246" text-anchor="end" fill="#65ead0" font-size="14" font-weight="700">2.47×</text>
+
+<text x="32" y="295" fill="#f3f7ff" font-size="17" font-weight="700">Strata 0.1.81 · Live Docker c1</text>
+<text x="282" y="295" fill="#b5c5da" font-size="15">128K</text>
+<rect x="332" y="276" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="276" width="316.6" height="24" rx="5" fill="#4ade80"/>
+<text x="860" y="295" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">98.50</text>
+<text x="928" y="294" text-anchor="end" fill="#4ade80" font-size="14" font-weight="700">2.97×</text>
+
+<text x="32" y="343" fill="#f3f7ff" font-size="17" font-weight="700">Strata 0.1.81 · 2K Sustained*</text>
+<text x="282" y="343" fill="#b5c5da" font-size="15">128K</text>
+<rect x="332" y="324" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="324" width="357.7" height="24" rx="5" fill="#ffcb80"/>
+<text x="860" y="343" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">111.29</text>
+<text x="928" y="342" text-anchor="end" fill="#ffcb80" font-size="14" font-weight="700">3.36×</text>
+
+<text x="32" y="391" fill="#f3f7ff" font-size="17" font-weight="700">Strata 0.1.81 · Reasoning Gate*</text>
+<text x="282" y="391" fill="#b5c5da" font-size="15">128K</text>
+<rect x="332" y="372" width="450" height="24" rx="5" fill="#20314a"/>
+<rect x="332" y="372" width="432.9" height="24" rx="5" fill="#ffcb80"/>
+<text x="860" y="391" text-anchor="end" fill="#f3f7ff" font-size="19" font-weight="700">134.67</text>
+<text x="928" y="390" text-anchor="end" fill="#ffcb80" font-size="14" font-weight="700">4.06×</text>
+
+<line x1="32" y1="416" x2="928" y2="416" stroke="#334763" stroke-width="1"/>
+<text x="32" y="440" fill="#b5c5da" font-size="13.5">First 5 bars are bench.py 6-prompt c1 medians (thinking OFF); * amber bars are live Docker 128K gates (thinking ON, 88.9% GPU hit).</text>
 </svg>
