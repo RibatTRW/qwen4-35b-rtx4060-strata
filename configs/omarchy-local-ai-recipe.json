@@ -6,7 +6,7 @@
     "engine": "strata",
     "launch": {
       "backend": "nvidia",
-      "image": "local/strata-q4-lite:0.1.79-localai",
+      "image": "local/strata-q4-lite:0.1.81-localai",
       "entrypoint": "/opt/strata/entrypoint.sh",
       "args": [
         "--config",
@@ -29,7 +29,14 @@
         "STRATA_ENGINE_NICE": "0",
         "STRATA_PREFILL_CPU_SHARE": "auto",
         "STRATA_PF_FUSE_INJECT": "1",
-        "STRATA_CPU_IQ_ALL_EXACT1": "1"
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_NATIVE_DENSE_ARENA": "1",
+        "STRATA_ROPE_TABLE_SKIP": "1",
+        "STRATA_HC_SOA128": "1",
+        "STRATA_PF_R16": "1",
+        "STRATA_DF2_KV_FUSE": "1",
+        "STRATA_QSA_SPLIT_FUSE_Q8": "1",
+        "STRATA_ROUTER_FUSED": "1"
       },
       "port": 8080,
       "ctx": 131072,
@@ -51,17 +58,17 @@
         "host_ram_gb": 16,
         "disk_gb": 27
       },
-      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.79 CUDA 13 (v0.2.30, 128K static q4_0 KV, --prefill 4096, --vram-reserve-mib 256 [1,825 GPU expert slots], STRATA_SM89_PERF=1 STRATA_PREFILL_CPU_SHARE=auto STRATA_PF_FUSE_INJECT=1 STRATA_CPU_IQ_ALL_EXACT1=1, BF16 CPU vision encoder)."
+      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.81 CUDA 13 / Control 0.1.82 (v0.2.32, 128K static q4_0 KV, --prefill 4096, --vram-reserve-mib 256 [2,207 GPU expert slots = 21.6% coverage], STRATA_SM89_PERF=1 STRATA_PREFILL_CPU_SHARE=auto STRATA_PF_FUSE_INJECT=1 STRATA_CPU_IQ_ALL_EXACT1=1 STRATA_NATIVE_DENSE_ARENA=1 STRATA_ROPE_TABLE_SKIP=1 STRATA_HC_SOA128=1 STRATA_PF_R16=1 STRATA_DF2_KV_FUSE=1 STRATA_QSA_SPLIT_FUSE_Q8=1 STRATA_ROUTER_FUSED=1, BF16 CPU vision encoder)."
     },
     "proof": [
       {
-        "at": "2026-12-13",
+        "at": "2026-12-16",
         "gates": "load chat reasoning tools context-57k context-111k speed vision",
         "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
         "on": "owner",
-        "prefill": 2114,
+        "prefill": 2203,
         "served": "qwen4-35b-a3b-uncensored",
-        "tps": 111.4
+        "tps": 111.3
       }
     ]
   }
