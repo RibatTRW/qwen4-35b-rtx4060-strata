@@ -1,113 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 276" width="960" height="276" font-family="Arial, Helvetica, sans-serif">
-<title>Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.34</title>
-<rect x="0" y="0" width="960" height="276" rx="16" fill="#0c1626"/>
-<text x="32" y="64" fill="#f3f7ff" font-size="42" font-weight="700">Qwen4-35B-A3B</text>
-<text x="34" y="100" fill="#65ead0" font-size="17.5" font-weight="700">Uncensored · IQ3_S-RCO · Strata v0.2.34 (0.1.84) + DFlash2</text>
-<text x="34" y="138" fill="#f3f7ff" font-size="21" font-weight="700">RTX 4060 Laptop GPU (8 GB VRAM)</text>
-<text x="34" y="166" fill="#b5c5da" font-size="14.5" font-weight="400">Ryzen 7 8845HS · 2,286 GPU Slots (22.3%) · 128K KV · CPU Vision</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Qwen4-35B-A3B on an 8 GB RTX 4060 — Strata v0.2.34</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070c16"/>
+    <stop offset="55%" stop-color="#0c1526"/>
+    <stop offset="100%" stop-color="#091220"/>
+  </linearGradient>
+  <radialGradient id="glowMint" cx="79%" cy="46%" r="36%">
+    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#070c16" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowTop" cx="18%" cy="12%" r="42%">
+    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#070c16" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#142136"/>
+    <stop offset="100%" stop-color="#0e1829"/>
+  </linearGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#5eead4"/>
+    <stop offset="60%" stop-color="#60a5fa"/>
+    <stop offset="100%" stop-color="#a78bfa"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.35"/>
+  </pattern>
+</defs>
 
-<!-- Headline KPI pills -->
-<rect x="34" y="194" width="172" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="48" y="218" fill="#65ead0" font-size="18.5" font-weight="700">105–121.5 t/s</text>
-<text x="48" y="238" fill="#b5c5da" font-size="12">2K sustain / reasoning</text>
+<!-- Base canvas -->
+<rect x="0" y="0" width="1000" height="310" rx="18" fill="url(#bg)"/>
+<rect x="0" y="0" width="1000" height="310" rx="18" fill="url(#dotGrid)"/>
+<rect x="0" y="0" width="1000" height="310" rx="18" fill="url(#glowMint)"/>
+<rect x="0" y="0" width="1000" height="310" rx="18" fill="url(#glowTop)"/>
+<rect x="0.75" y="0.75" width="998.5" height="308.5" rx="17.5" fill="none" stroke="#1e314d" stroke-width="1.5"/>
 
-<rect x="218" y="194" width="166" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="232" y="218" fill="#92baff" font-size="18.5" font-weight="700">2,061 tok/s</text>
-<text x="232" y="238" fill="#b5c5da" font-size="12">57K prefill · 0.20s T2</text>
+<!-- Top eyebrow pill -->
+<rect x="36" y="28" width="336" height="24" rx="12" fill="#0f2336" stroke="#244866" stroke-width="1"/>
+<circle cx="51" cy="40" r="4" fill="#34d399"/>
+<text x="63" y="44" fill="#94f7e4" font-size="11" font-weight="700" letter-spacing="0.9">STRATA v0.2.34 (0.1.84) · PRODUCTION RECIPE</text>
 
-<rect x="396" y="194" width="176" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="410" y="218" fill="#ffcb80" font-size="18.5" font-weight="700">0.0 MiB growth</text>
-<text x="410" y="238" fill="#b5c5da" font-size="12">87.3–90.7% GPU hit</text>
+<!-- Main headline -->
+<text x="36" y="102" fill="#f8fafc" font-size="44" font-weight="800" letter-spacing="-0.8">Qwen4-35B-A3B</text>
+<text x="36" y="136" fill="url(#accentGrad)" font-size="22" font-weight="700" letter-spacing="-0.2">128K Context &amp; Vision on an 8 GB RTX 4060</text>
+<text x="36" y="164" fill="#94a3b8" font-size="14.5">IQ3_S-RCO + DFlash2 · Ryzen 7 8845HS · Omarchy Local AI &amp; DeepSeek Harness</text>
 
-<!-- Isometric 3-tier memory stack (GPU / RAM / NVMe) -->
-<g transform="translate(8, 12)">
-<path d="M610 152 l145 -59 145 59 v12 l-145 59 -145 -59Z" fill="#152a42" stroke="#ffcb80" stroke-width="2"/>
-<path d="M610 152 l145 59 145 -59 M755 211v12" fill="none" stroke="#ffcb80" stroke-width="2"/>
-<path d="M610 111 l145 -59 145 59 v12 l-145 59 -145 -59Z" fill="#152a42" stroke="#92baff" stroke-width="2"/>
-<path d="M610 111 l145 59 145 -59 M755 170v12" fill="none" stroke="#92baff" stroke-width="2"/>
-<path d="M610 70 l145 -59 145 59 v12 l-145 59 -145 -59Z" fill="#152a42" stroke="#65ead0" stroke-width="2"/>
-<path d="M610 70 l145 59 145 -59 M755 129v12" fill="none" stroke="#65ead0" stroke-width="2"/>
-<rect x="751" y="18" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="737" y="24" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="30" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="709" y="36" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="695" y="42" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="681" y="48" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="667" y="54" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="653" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="639" y="66" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="765" y="24" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="751" y="30" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="737" y="36" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="42" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="709" y="48" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="695" y="54" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="681" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="667" y="66" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="653" y="72" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="779" y="30" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="36" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="751" y="42" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="737" y="48" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="54" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="709" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="695" y="66" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="681" y="72" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="667" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="793" y="36" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="779" y="42" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="48" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="751" y="54" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="737" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="66" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="709" y="72" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="695" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="681" y="84" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="807" y="42" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="793" y="48" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="779" y="54" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="765" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="751" y="66" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="737" y="72" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="723" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="709" y="84" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="695" y="90" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="821" y="48" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="807" y="54" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="793" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="779" y="66" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="72" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="751" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="737" y="84" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="90" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="709" y="96" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="835" y="54" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="821" y="60" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="807" y="66" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="793" y="72" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="779" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="84" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="751" y="90" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="737" y="96" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="723" y="102" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="849" y="60" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="835" y="66" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="821" y="72" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="807" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="793" y="84" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="779" y="90" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="96" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="751" y="102" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="737" y="108" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="863" y="66" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="849" y="72" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="835" y="78" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="821" y="84" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="807" y="90" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="793" y="96" width="8" height="8" rx="2" fill="#65ead0"/>
-<rect x="779" y="102" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="765" y="108" width="8" height="8" rx="2" fill="#35607a"/>
-<rect x="751" y="114" width="8" height="8" rx="2" fill="#35607a"/>
-<text x="755" y="244" text-anchor="middle" fill="#b5c5da" font-size="12.5">VRAM (Mint) · DDR5 RAM (Blue) · NVMe PLE (Amber)</text>
+<!-- 4 Sleek KPI Tiles -->
+<rect x="36" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
+<rect x="46" y="190" width="114" height="3" rx="1.5" fill="#34d399"/>
+<text x="48" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">DECODE SPEED</text>
+<text x="48" y="244" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">110.4</text>
+<text x="48" y="263" fill="#cbd5e1" font-size="11.5">tok/s 2K (121.5 peak)</text>
+
+<rect x="180" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
+<rect x="190" y="190" width="114" height="3" rx="1.5" fill="#60a5fa"/>
+<text x="192" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">COLD PREFILL</text>
+<text x="192" y="244" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,061</text>
+<text x="192" y="263" fill="#cbd5e1" font-size="11.5">tok/s at 57K (3.7×)</text>
+
+<rect x="324" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
+<rect x="334" y="190" width="114" height="3" rx="1.5" fill="#fbbf24"/>
+<text x="336" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">111.5K TURN-2</text>
+<text x="336" y="244" fill="#fcd34d" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">203 ms</text>
+<text x="336" y="263" fill="#cbd5e1" font-size="11.5">283× warm cache hit</text>
+
+<rect x="468" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
+<rect x="478" y="190" width="114" height="3" rx="1.5" fill="#a78bfa"/>
+<text x="480" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">VRAM DRIFT</text>
+<text x="480" y="244" fill="#c4b5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.0 MiB</text>
+<text x="480" y="263" fill="#cbd5e1" font-size="11.5">8/8 gates · zero OOM</text>
+
+<!-- Isometric 3-Tier Memory Architecture Graphic (right side, clear margin x>=636) -->
+<g transform="translate(36, 18)">
+  <!-- Tier 3: NVMe SSD (Amber) -->
+  <path d="M610 176 l140 -56 140 56 v12 l-140 56 -140 -56Z" fill="#132238" stroke="#fbbf24" stroke-width="1.8"/>
+  <path d="M610 176 l140 56 140 -56 M750 232v12" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+  <!-- Tier 2: DDR5 RAM (Blue) -->
+  <path d="M610 132 l140 -56 140 56 v12 l-140 56 -140 -56Z" fill="#13253e" stroke="#60a5fa" stroke-width="1.8"/>
+  <path d="M610 132 l140 56 140 -56 M750 188v12" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+  <!-- Tier 1: RTX 4060 VRAM (Mint) -->
+  <path d="M610 88 l140 -56 140 56 v12 l-140 56 -140 -56Z" fill="#112a3d" stroke="#5eead4" stroke-width="2"/>
+  <path d="M610 88 l140 56 140 -56 M750 144v12" fill="none" stroke="#5eead4" stroke-width="2"/>
+
+  <!-- Hot GPU Expert Cache matrix on top face -->
+  <g opacity="0.95">
+    <rect x="746" y="42" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="732" y="48" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="54" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="704" y="60" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="690" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="676" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="662" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="648" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
+
+    <rect x="760" y="48" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="746" y="54" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="732" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="718" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="704" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="690" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="676" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="662" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
+
+    <rect x="774" y="54" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="746" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="732" y="72" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="78" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="704" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="690" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="676" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
+
+    <rect x="788" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="774" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="746" y="78" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="732" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="704" y="96" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="690" y="102" width="7" height="7" rx="1.8" fill="#264b63"/>
+
+    <rect x="802" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="788" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="774" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="746" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="732" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="704" y="108" width="7" height="7" rx="1.8" fill="#264b63"/>
+
+    <rect x="816" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="802" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="788" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="774" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="746" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="732" y="108" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="114" width="7" height="7" rx="1.8" fill="#5eead4"/>
+
+    <rect x="830" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="816" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="802" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="788" y="96" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="774" y="102" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="108" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="746" y="114" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="732" y="120" width="7" height="7" rx="1.8" fill="#5eead4"/>
+
+    <rect x="844" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="830" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="816" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="802" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="788" y="108" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="774" y="114" width="7" height="7" rx="1.8" fill="#5eead4"/>
+    <rect x="760" y="120" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="746" y="126" width="7" height="7" rx="1.8" fill="#5eead4"/>
+  </g>
+
+  <!-- Crisp bottom legend for the 3 tiers -->
+  <circle cx="628" cy="262" r="4" fill="#5eead4"/>
+  <text x="638" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">VRAM · 2,286 slots</text>
+  <circle cx="764" cy="262" r="4" fill="#60a5fa"/>
+  <text x="774" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">DDR5</text>
+  <circle cx="826" cy="262" r="4" fill="#fbbf24"/>
+  <text x="836" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">NVMe PLE</text>
 </g>
 </svg>

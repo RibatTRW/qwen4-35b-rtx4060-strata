@@ -1,67 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 376" width="960" height="376" font-family="Arial, Helvetica, sans-serif">
-<title>RTX 4060 8 GB VRAM Budget Breakdown (Strata v0.2.34)</title>
-<rect x="0" y="0" width="960" height="376" rx="16" fill="#0c1626"/>
-<text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">How a 35B Model Fits in 8 GB VRAM (v0.2.34 Dense Arena)</text>
-<text x="32" y="72" fill="#b5c5da" font-size="15">Dense Arena + RoPE Skip reclaim ~575 MiB → 2,286 GPU expert slots (22.3%) · 7,489 MiB flat VRAM.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>RTX 4060 8 GB VRAM Budget — Strata v0.2.34 Dense Arena</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070c16"/>
+    <stop offset="100%" stop-color="#0d172a"/>
+  </linearGradient>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#142136"/>
+    <stop offset="100%" stop-color="#0e1829"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.28"/>
+  </pattern>
+</defs>
 
-<!-- Stacked bar (8.00 GiB = 896 px; 112 px/GiB) -->
-<rect x="32" y="102" width="896" height="44" rx="8" fill="#20314a"/>
-<!-- Dense slab: 1.27 GiB = 142 px -->
-<rect x="32" y="102" width="142" height="44" rx="4" fill="#4da6ff"/>
-<text x="103" y="129" text-anchor="middle" fill="#09131f" font-size="13" font-weight="700">1.27 GiB</text>
-<!-- LM Head: 0.39 GiB = 43 px -->
-<rect x="176" y="102" width="43" height="44" rx="4" fill="#7c8cff"/>
-<!-- 128K Static KV: 0.75 GiB = 84 px -->
-<rect x="221" y="102" width="84" height="44" rx="4" fill="#ffcb80"/>
-<text x="263" y="129" text-anchor="middle" fill="#09131f" font-size="13" font-weight="700">0.75 GiB</text>
-<!-- DFlash2: 0.35 GiB = 39 px -->
-<rect x="307" y="102" width="39" height="44" rx="4" fill="#c4a7ff"/>
-<!-- GPU Expert Cache: 2.73 GiB = 304 px -->
-<rect x="348" y="102" width="304" height="44" rx="4" fill="#65ead0"/>
-<text x="500" y="129" text-anchor="middle" fill="#09131f" font-size="13.5" font-weight="700">2.73 GiB (2,286 slots)</text>
-<!-- Graphs + Scratch + Desktop/ASR: 1.82 GiB = 202 px -->
-<rect x="654" y="102" width="202" height="44" rx="4" fill="#3e6487"/>
-<text x="755" y="129" text-anchor="middle" fill="#f3f7ff" font-size="13" font-weight="700">Graphs + Ctx</text>
-<!-- Free: 369 MiB = 70 px -->
-<rect x="858" y="102" width="70" height="44" rx="4" fill="#243a56"/>
-<text x="893" y="129" text-anchor="middle" fill="#f3f7ff" font-size="12.5" font-weight="700">369 M</text>
+<rect x="0" y="0" width="1000" height="400" rx="18" fill="url(#bg)"/>
+<rect x="0" y="0" width="1000" height="400" rx="18" fill="url(#dotGrid)"/>
+<rect x="0.75" y="0.75" width="998.5" height="398.5" rx="17.5" fill="none" stroke="#1e314d" stroke-width="1.5"/>
 
-<rect x="32" y="166" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="46" y="182" width="12" height="12" rx="3" fill="#4da6ff"/>
-<text x="66" y="193" fill="#f3f7ff" font-size="15" font-weight="700">Dense Arena Slab</text>
-<text x="306" y="193" text-anchor="end" fill="#4da6ff" font-size="15" font-weight="700">1.27 GiB</text>
-<text x="46" y="218" fill="#b5c5da" font-size="12.5">490 matrices in 1 slab (-543 MiB waste)</text>
+<text x="36" y="40" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.1">VRAM MEMORY MAP · 8,188 MiB RTX 4060</text>
+<text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">Inside the 8 GB Budget (Zero Fragmentation)</text>
+<text x="36" y="94" fill="#94a3b8" font-size="14.5">Dense Arena + RoPE Skip reclaim ~575 MiB of VRAM waste → 3.4× larger GPU expert cache (666 → 2,286 slots).</text>
 
-<rect x="336" y="166" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="350" y="182" width="12" height="12" rx="3" fill="#7c8cff"/>
-<text x="370" y="193" fill="#f3f7ff" font-size="15" font-weight="700">LM Head</text>
-<text x="610" y="193" text-anchor="end" fill="#7c8cff" font-size="15" font-weight="700">0.39 GiB</text>
-<text x="350" y="218" fill="#b5c5da" font-size="13">output.weight (Q6_K) + HC SoA128</text>
+<!-- Ruler ticks (8.00 GiB = 928 px from x=36 to x=964; 116 px/GiB) -->
+<text x="36" y="116" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">0 GiB</text>
+<text x="268" y="116" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">2 GiB</text>
+<text x="500" y="116" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">4 GiB</text>
+<text x="732" y="116" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">6 GiB</text>
+<text x="964" y="116" text-anchor="end" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">8.0 GiB</text>
 
-<rect x="640" y="166" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="654" y="182" width="12" height="12" rx="3" fill="#ffcb80"/>
-<text x="674" y="193" fill="#f3f7ff" font-size="15" font-weight="700">128K Static KV</text>
-<text x="914" y="193" text-anchor="end" fill="#ffcb80" font-size="15" font-weight="700">0.75 GiB</text>
-<text x="654" y="218" fill="#b5c5da" font-size="13">q4_0 rotated · 0.0 MiB growth</text>
+<!-- Stacked Proportional Bar -->
+<rect x="36" y="124" width="928" height="44" rx="8" fill="#152236"/>
+<!-- Dense Arena: 1.27 GiB = 147 px -->
+<rect x="36" y="124" width="147" height="44" rx="5" fill="#38bdf8"/>
+<text x="109" y="151" text-anchor="middle" fill="#07111e" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">1.27 GiB</text>
+<!-- LM Head: 0.39 GiB = 45 px -->
+<rect x="185" y="124" width="45" height="44" rx="5" fill="#818cf8"/>
+<!-- Static 128K KV: 0.75 GiB = 87 px -->
+<rect x="232" y="124" width="87" height="44" rx="5" fill="#fbbf24"/>
+<text x="275" y="151" text-anchor="middle" fill="#07111e" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.75 GiB</text>
+<!-- DFlash2: 0.35 GiB = 40 px -->
+<rect x="321" y="124" width="40" height="44" rx="5" fill="#c084fc"/>
+<!-- Expert Cache: 2.73 GiB = 317 px -->
+<rect x="363" y="124" width="317" height="44" rx="5" fill="#34d399"/>
+<text x="521" y="151" text-anchor="middle" fill="#07111e" font-size="13.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2.73 GiB · 2,286 expert slots</text>
+<!-- Graphs + Ctx: 1.82 GiB = 211 px -->
+<rect x="682" y="124" width="211" height="44" rx="5" fill="#335375"/>
+<text x="787" y="151" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Graphs + Ctx</text>
+<!-- Free headroom: 369 MiB = 69 px -->
+<rect x="895" y="124" width="69" height="44" rx="5" fill="#1e314d" stroke="#34d399" stroke-width="1"/>
+<text x="929" y="151" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">369 M</text>
 
-<rect x="32" y="250" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="46" y="266" width="12" height="12" rx="3" fill="#c4a7ff"/>
-<text x="66" y="277" fill="#f3f7ff" font-size="15" font-weight="700">DFlash2 Drafter</text>
-<text x="306" y="277" text-anchor="end" fill="#c4a7ff" font-size="15" font-weight="700">0.35 GiB</text>
-<text x="46" y="302" fill="#b5c5da" font-size="13">selq4 + EN vocab + KV_FUSE</text>
+<!-- 6 Legend Cards -->
+<rect x="36" y="186" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
+<rect x="50" y="202" width="11" height="11" rx="3" fill="#38bdf8"/>
+<text x="69" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">Dense Arena Slab</text>
+<text x="320" y="212" text-anchor="end" fill="#38bdf8" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">1.27 GiB</text>
+<text x="50" y="238" fill="#94a3b8" font-size="12.5">490 matrices in 1 slab (-543 MiB waste)</text>
 
-<rect x="336" y="250" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="350" y="266" width="12" height="12" rx="3" fill="#65ead0"/>
-<text x="370" y="277" fill="#f3f7ff" font-size="15" font-weight="700">GPU Expert Cache</text>
-<text x="610" y="277" text-anchor="end" fill="#65ead0" font-size="15" font-weight="700">2.73 GiB</text>
-<text x="350" y="302" fill="#b5c5da" font-size="12.5">2,286 slots (22.3%) · 87.3–90.7% hit</text>
+<rect x="351" y="186" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
+<rect x="365" y="202" width="11" height="11" rx="3" fill="#818cf8"/>
+<text x="384" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">LM Head</text>
+<text x="635" y="212" text-anchor="end" fill="#a5b4fc" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.39 GiB</text>
+<text x="365" y="238" fill="#94a3b8" font-size="12.5">output.weight (Q6_K) + HC SoA128</text>
 
-<rect x="640" y="250" width="288" height="70" rx="10" fill="#16253b"/>
-<rect x="654" y="266" width="12" height="12" rx="3" fill="#3e6487"/>
-<text x="674" y="277" fill="#f3f7ff" font-size="15" font-weight="700">Graphs + Context</text>
-<text x="914" y="277" text-anchor="end" fill="#8bb4e0" font-size="15" font-weight="700">~1.82 GiB</text>
-<text x="654" y="302" fill="#b5c5da" font-size="13">8 CUDA graphs (T=1..7, 16) + scratch</text>
+<rect x="666" y="186" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
+<rect x="680" y="202" width="11" height="11" rx="3" fill="#fbbf24"/>
+<text x="699" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">128K Static KV</text>
+<text x="950" y="212" text-anchor="end" fill="#fcd34d" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.75 GiB</text>
+<text x="680" y="238" fill="#94a3b8" font-size="12.5">q4_0 rotated · pre-allocated (0.0 MiB drift)</text>
 
-<rect x="32" y="332" width="896" height="28" rx="6" fill="#12283d"/>
-<text x="480" y="351" text-anchor="middle" fill="#65ead0" font-size="12.5" font-weight="700">Zero OOM guarantee: Static q4_0 KV + CPU Vision (0 MiB VRAM) + --vram-reserve-mib 256 leaves 369 MiB free at 111.5K</text>
+<rect x="36" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
+<rect x="50" y="286" width="11" height="11" rx="3" fill="#c084fc"/>
+<text x="69" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">DFlash2 Drafter</text>
+<text x="320" y="296" text-anchor="end" fill="#d8b4fe" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.35 GiB</text>
+<text x="50" y="322" fill="#94a3b8" font-size="12.5">selq4 + 40.5K EN vocab + DF2_KV_FUSE</text>
+
+<rect x="351" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#23484f" stroke-width="1"/>
+<rect x="365" y="286" width="11" height="11" rx="3" fill="#34d399"/>
+<text x="384" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">GPU Expert Cache</text>
+<text x="635" y="296" text-anchor="end" fill="#5eead4" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2.73 GiB</text>
+<text x="365" y="322" fill="#94a3b8" font-size="12.5">2,286 slots (22.3%) · 87.3–90.7% hit rate</text>
+
+<rect x="666" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
+<rect x="680" y="286" width="11" height="11" rx="3" fill="#335375"/>
+<text x="699" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">CUDA Graphs + Ctx</text>
+<text x="950" y="296" text-anchor="end" fill="#93c5fd" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">~1.82 GiB</text>
+<text x="680" y="322" fill="#94a3b8" font-size="12.5">8 CUDA graphs (T=1..7, 16) + runtime</text>
+
+<!-- Bottom zero-OOM guarantee pill -->
+<rect x="36" y="354" width="928" height="30" rx="8" fill="#0d2926" stroke="#1e5c4d" stroke-width="1"/>
+<text x="500" y="374" text-anchor="middle" fill="#5eead4" font-size="12.5" font-weight="700">✓ ZERO-OOM GUARANTEE · Static q4_0 KV + CPU Vision (0 MiB VRAM) + --vram-reserve-mib 256 keeps 369 MiB free at 111.5K</text>
 </svg>

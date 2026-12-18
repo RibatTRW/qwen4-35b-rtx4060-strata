@@ -1,39 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Arial, Helvetica, sans-serif">
-<title>Where the model lives</title>
-<rect x="0" y="0" width="960" height="360" rx="16" fill="#0c1626"/>
-<text x="32" y="46" fill="#f3f7ff" font-size="26" font-weight="700">Where the model lives</text>
-<text x="32" y="80" fill="#b5c5da" font-size="17.5" font-weight="400">The GPU caches 22.3% of expert slots and serves 87.3–90.7% of expert requests.</text>
-<rect x="30" y="106" width="292" height="228" rx="12" fill="#16253b"/>
-<rect x="250" y="130" width="29" height="5" rx="2" fill="#65ead0"/>
-<rect x="262" y="126" width="29" height="5" rx="2" fill="#65ead0"/>
-<rect x="274" y="122" width="29" height="5" rx="2" fill="#65ead0"/>
-<text x="46" y="140" fill="#65ead0" font-size="21" font-weight="700">RTX 4060</text>
-<text x="46" y="174" fill="#f3f7ff" font-size="23" font-weight="700">8 GB VRAM</text>
-<rect x="46" y="191" width="260" height="1" rx="0" fill="#40516a"/>
-<text x="46" y="222" fill="#b5c5da" font-size="18" font-weight="400">2,286 cached experts</text>
-<text x="46" y="251" fill="#b5c5da" font-size="18" font-weight="400">Static 128K KV cache</text>
-<text x="46" y="280" fill="#b5c5da" font-size="18" font-weight="400">Dense Arena + LM head</text>
-<text x="46" y="309" fill="#b5c5da" font-size="18" font-weight="400">DFlash2 drafter</text>
-<rect x="334" y="106" width="292" height="228" rx="12" fill="#16253b"/>
-<rect x="554" y="130" width="29" height="5" rx="2" fill="#92baff"/>
-<rect x="566" y="126" width="29" height="5" rx="2" fill="#92baff"/>
-<rect x="578" y="122" width="29" height="5" rx="2" fill="#92baff"/>
-<text x="350" y="140" fill="#92baff" font-size="21" font-weight="700">Ryzen 7 8845HS</text>
-<text x="350" y="174" fill="#f3f7ff" font-size="23" font-weight="700">32 GB DDR5</text>
-<rect x="350" y="191" width="260" height="1" rx="0" fill="#40516a"/>
-<text x="350" y="222" fill="#b5c5da" font-size="18" font-weight="400">CPU handles cache misses</text>
-<text x="350" y="251" fill="#b5c5da" font-size="18" font-weight="400">Token embeddings</text>
-<text x="350" y="280" fill="#b5c5da" font-size="18" font-weight="400">Prompt &amp; chat caches</text>
-<text x="350" y="309" fill="#b5c5da" font-size="18" font-weight="400">BF16 vision projector</text>
-<rect x="638" y="106" width="292" height="228" rx="12" fill="#16253b"/>
-<rect x="858" y="130" width="29" height="5" rx="2" fill="#ffcb80"/>
-<rect x="870" y="126" width="29" height="5" rx="2" fill="#ffcb80"/>
-<rect x="882" y="122" width="29" height="5" rx="2" fill="#ffcb80"/>
-<text x="654" y="140" fill="#ffcb80" font-size="21" font-weight="700">NVMe SSD</text>
-<text x="654" y="174" fill="#f3f7ff" font-size="23" font-weight="700">10.73 GiB table</text>
-<rect x="654" y="191" width="260" height="1" rx="0" fill="#40516a"/>
-<text x="654" y="222" fill="#b5c5da" font-size="18" font-weight="400">Per-layer embeddings</text>
-<text x="654" y="251" fill="#b5c5da" font-size="18" font-weight="400">IQ4_NL n-grams</text>
-<text x="654" y="280" fill="#b5c5da" font-size="18" font-weight="400">Rows read on demand</text>
-<text x="654" y="309" fill="#b5c5da" font-size="18" font-weight="400">Direct I/O</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Three-tier memory architecture across RTX 4060 VRAM, DDR5 RAM, and NVMe SSD</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070c16"/>
+    <stop offset="100%" stop-color="#0d172a"/>
+  </linearGradient>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#142136"/>
+    <stop offset="100%" stop-color="#0e1829"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.28"/>
+  </pattern>
+</defs>
+
+<rect x="0" y="0" width="1000" height="370" rx="18" fill="url(#bg)"/>
+<rect x="0" y="0" width="1000" height="370" rx="18" fill="url(#dotGrid)"/>
+<rect x="0.75" y="0.75" width="998.5" height="368.5" rx="17.5" fill="none" stroke="#1e314d" stroke-width="1.5"/>
+
+<text x="36" y="40" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.1">THREE-TIER PLACEMENT</text>
+<text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">Where a 35B Model Lives on an 8 GB Laptop</text>
+<text x="36" y="95" fill="#94a3b8" font-size="14.5">Strata caches only the hottest 22.3% of experts on the GPU — yet serves 87.3–90.7% of all decode lookups from VRAM.</text>
+
+<!-- Card 1: RTX 4060 -->
+<rect x="36" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#23484f" stroke-width="1.4"/>
+<rect x="50" y="116" width="270" height="3" rx="1.5" fill="#5eead4"/>
+<text x="54" y="146" fill="#5eead4" font-size="11.5" font-weight="700" letter-spacing="0.9">TIER 1 · HOT PATH</text>
+<rect x="234" y="130" width="84" height="22" rx="6" fill="#102f36"/>
+<text x="276" y="145" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">234 GB/s</text>
+<text x="54" y="178" fill="#f8fafc" font-size="22" font-weight="800">RTX 4060 · 8 GB</text>
+<line x1="54" y1="194" x2="316" y2="194" stroke="#233752" stroke-width="1"/>
+<text x="54" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">2,286 adaptive expert slots</text>
+<text x="54" y="248" fill="#cbd5e1" font-size="14">Static 128K q4_0 KV cache</text>
+<text x="54" y="274" fill="#cbd5e1" font-size="14">Dense Arena slab + Q6_K LM head</text>
+<text x="54" y="300" fill="#cbd5e1" font-size="14">DFlash2 selq4 drafter (357 MiB)</text>
+<text x="54" y="325" fill="#5eead4" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">7,489 MiB flat · 369 MiB free</text>
+
+<!-- Card 2: Ryzen 7 DDR5 -->
+<rect x="351" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#233c63" stroke-width="1.4"/>
+<rect x="365" y="116" width="270" height="3" rx="1.5" fill="#60a5fa"/>
+<text x="369" y="146" fill="#93c5fd" font-size="11.5" font-weight="700" letter-spacing="0.9">TIER 2 · WARM MISSES</text>
+<rect x="545" y="130" width="88" height="22" rx="6" fill="#152b4a"/>
+<text x="589" y="145" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">52.3 GB/s</text>
+<text x="369" y="178" fill="#f8fafc" font-size="22" font-weight="800">Ryzen 7 · 32 GB</text>
+<line x1="369" y1="194" x2="631" y2="194" stroke="#233752" stroke-width="1"/>
+<text x="369" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">8C AVX-512 cache-miss pool</text>
+<text x="369" y="248" fill="#cbd5e1" font-size="14">Remaining ~78% MoE experts</text>
+<text x="369" y="274" fill="#cbd5e1" font-size="14">1.5 GiB conversation &amp; prefix cache</text>
+<text x="369" y="300" fill="#cbd5e1" font-size="14">BF16 vision encoder (0 MiB VRAM)</text>
+<text x="369" y="325" fill="#93c5fd" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">17.92 GiB container RSS</text>
+
+<!-- Card 3: NVMe SSD -->
+<rect x="666" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#4f3c1e" stroke-width="1.4"/>
+<rect x="680" y="116" width="270" height="3" rx="1.5" fill="#fbbf24"/>
+<text x="684" y="146" fill="#fcd34d" font-size="11.5" font-weight="700" letter-spacing="0.9">TIER 3 · COLD TABLE</text>
+<rect x="866" y="130" width="82" height="22" rx="6" fill="#352a14"/>
+<text x="907" y="145" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">3.05 GB/s</text>
+<text x="684" y="178" fill="#f8fafc" font-size="22" font-weight="800">NVMe · 10.7 GiB</text>
+<line x1="684" y1="194" x2="946" y2="194" stroke="#233752" stroke-width="1"/>
+<text x="684" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">Standalone PLE n-gram table</text>
+<text x="684" y="248" fill="#cbd5e1" font-size="14">Quantized IQ4_NL (ple-IQ4_NL)</text>
+<text x="684" y="274" fill="#cbd5e1" font-size="14">Streamed lazily via Direct I/O</text>
+<text x="684" y="300" fill="#cbd5e1" font-size="14">Never touches host RAM or VRAM</text>
+<text x="684" y="325" fill="#fcd34d" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">~61K rows/s on demand</text>
 </svg>

@@ -1,84 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="Arial, Helvetica, sans-serif">
-<title>Hybrid GPU + CPU + NVMe Token Generation Flow (Strata v0.2.34)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 426" width="1000" height="426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Hybrid GPU + CPU + NVMe Token Decode Flow — Strata v0.2.34</title>
 <defs>
-  <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 0 1 L 10 5 L 0 9 z" fill="#65ead0"/>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070c16"/>
+    <stop offset="100%" stop-color="#0d172a"/>
+  </linearGradient>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#142136"/>
+    <stop offset="100%" stop-color="#0e1829"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.28"/>
+  </pattern>
+  <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5eead4"/>
   </marker>
-  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 0 1 L 10 5 L 0 9 z" fill="#92baff"/>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
   </marker>
-  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffcb80"/>
+  <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
   </marker>
 </defs>
 
-<rect x="0" y="0" width="960" height="410" rx="16" fill="#0c1626"/>
-<text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">How One Decode Step Flows Across Hardware</text>
-<text x="32" y="72" fill="#b5c5da" font-size="15.5">DFlash2 drafts up to 5 tokens in parallel; GPU and CPU split the 8 active routed experts while NVMe streams PLE rows.</text>
+<rect x="0" y="0" width="1000" height="426" rx="18" fill="url(#bg)"/>
+<rect x="0" y="0" width="1000" height="426" rx="18" fill="url(#dotGrid)"/>
+<rect x="0.75" y="0.75" width="998.5" height="424.5" rx="17.5" fill="none" stroke="#1e314d" stroke-width="1.5"/>
 
-<!-- Step 1: DFlash2 Drafter -->
-<rect x="32" y="102" width="184" height="176" rx="12" fill="#16253b" stroke="#c4a7ff" stroke-width="1.5"/>
-<text x="48" y="130" fill="#c4a7ff" font-size="13" font-weight="700">1. SPECULATIVE DRAFT</text>
-<text x="48" y="156" fill="#f3f7ff" font-size="19" font-weight="700">DFlash2 selq4</text>
-<line x1="48" y1="168" x2="200" y2="168" stroke="#334763" stroke-width="1"/>
-<text x="48" y="192" fill="#b5c5da" font-size="13">• Drafts up to 5 tokens</text>
-<text x="48" y="213" fill="#b5c5da" font-size="13">• ~1.66 ms / window</text>
-<text x="48" y="234" fill="#b5c5da" font-size="13">• 40.5K EN sub-vocab</text>
-<text x="48" y="255" fill="#b5c5da" font-size="13">• Only 357 MiB VRAM</text>
+<text x="36" y="40" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.1">DECODE STEP PIPELINE</text>
+<text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">How One Speculative Step Flows Across Hardware</text>
+<text x="36" y="94" fill="#94a3b8" font-size="14.5">DFlash2 drafts up to 5 tokens in 1.66 ms; GPU and CPU execute top-8 experts in parallel while NVMe streams PLE rows.</text>
 
-<!-- Arrow 1 -> 2 -->
-<line x1="218" y1="190" x2="254" y2="190" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
+<!-- Step 1: DFlash2 -->
+<rect x="36" y="116" width="192" height="178" rx="12" fill="url(#cardBg)" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="52" y="142" fill="#c4b5fd" font-size="11" font-weight="700" letter-spacing="0.8">1 · SPECULATIVE DRAFT</text>
+<text x="52" y="169" fill="#f8fafc" font-size="18.5" font-weight="800">DFlash2 selq4</text>
+<line x1="52" y1="181" x2="212" y2="181" stroke="#263954" stroke-width="1"/>
+<text x="52" y="205" fill="#cbd5e1" font-size="13">• Up to 5 draft tokens</text>
+<text x="52" y="227" fill="#cbd5e1" font-size="13">• ~1.66 ms / window</text>
+<text x="52" y="249" fill="#cbd5e1" font-size="13">• 40.5K EN sub-vocab</text>
+<text x="52" y="271" fill="#c4b5fd" font-size="12.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">Only 357 MiB VRAM</text>
 
-<!-- Step 2: Router & Split -->
-<rect x="260" y="102" width="166" height="176" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.5"/>
-<text x="276" y="130" fill="#65ead0" font-size="13" font-weight="700">2. LAYER ROUTER</text>
-<text x="276" y="156" fill="#f3f7ff" font-size="19" font-weight="700">Top-8 of 256</text>
-<line x1="276" y1="168" x2="410" y2="168" stroke="#334763" stroke-width="1"/>
-<text x="276" y="192" fill="#b5c5da" font-size="13">• 40 hybrid layers</text>
-<text x="276" y="213" fill="#b5c5da" font-size="13">• 30 GDN + 10 Attn</text>
-<text x="276" y="234" fill="#b5c5da" font-size="13">• Dense Arena slab</text>
-<text x="276" y="255" fill="#b5c5da" font-size="13">• Static 128K KV</text>
+<line x1="230" y1="205" x2="262" y2="205" stroke="#5eead4" stroke-width="2.2" marker-end="url(#am)"/>
 
-<!-- Split Arrows 2 -> 3a (GPU) and 3b (CPU) -->
-<path d="M 426 152 L 462 142" fill="none" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
-<path d="M 426 228 L 462 242" fill="none" stroke="#92baff" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<!-- Step 2: Router -->
+<rect x="268" y="116" width="174" height="178" rx="12" fill="url(#cardBg)" stroke="#5eead4" stroke-width="1.4"/>
+<text x="284" y="142" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="0.8">2 · LAYER ROUTER</text>
+<text x="284" y="169" fill="#f8fafc" font-size="18.5" font-weight="800">Top-8 of 256</text>
+<line x1="284" y1="181" x2="426" y2="181" stroke="#263954" stroke-width="1"/>
+<text x="284" y="205" fill="#cbd5e1" font-size="13">• 40 hybrid layers</text>
+<text x="284" y="227" fill="#cbd5e1" font-size="13">• 30 GDN + 10 Attn</text>
+<text x="284" y="249" fill="#cbd5e1" font-size="13">• Dense Arena slab</text>
+<text x="284" y="271" fill="#5eead4" font-size="12.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">Static 128K KV</text>
 
-<!-- Step 3a: GPU Cache Hits -->
-<rect x="466" y="102" width="246" height="82" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.5"/>
-<text x="480" y="125" fill="#65ead0" font-size="12" font-weight="700">3A. GPU CACHE HITS (87–91%)</text>
-<text x="480" y="149" fill="#f3f7ff" font-size="15" font-weight="700">RTX 4060 · 2,286 Expert Slots</text>
-<text x="480" y="169" fill="#b5c5da" font-size="12.5">234 GB/s VRAM · ADAPT_FETCH=2</text>
+<!-- Split arrows -->
+<path d="M 442 168 L 478 156" fill="none" stroke="#5eead4" stroke-width="2.2" marker-end="url(#am)"/>
+<path d="M 442 242 L 478 256" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#ab)"/>
 
-<!-- Step 3b: CPU Cache Misses -->
-<rect x="466" y="196" width="246" height="82" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.5"/>
-<text x="480" y="219" fill="#92baff" font-size="12" font-weight="700">3B. CPU CACHE MISSES (9–13%)</text>
-<text x="480" y="243" fill="#f3f7ff" font-size="15" font-weight="700">Ryzen 7 8C · AVX-512 Pool</text>
-<text x="480" y="263" fill="#b5c5da" font-size="12.5">52.3 GB/s DDR5 · EXACT1 kernel</text>
+<!-- Step 3A: GPU -->
+<rect x="482" y="116" width="258" height="84" rx="12" fill="url(#cardBg)" stroke="#34d399" stroke-width="1.4"/>
+<text x="498" y="139" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="0.7">3A · GPU CACHE HITS (87–91%)</text>
+<text x="498" y="163" fill="#f8fafc" font-size="15.5" font-weight="800">RTX 4060 · 2,286 Expert Slots</text>
+<text x="498" y="185" fill="#94a3b8" font-size="12.5" font-family="'SFMono-Regular', Consolas, monospace">234 GB/s VRAM · ADAPT_FETCH=2</text>
 
-<!-- Merge Arrows 3a/3b -> 4 -->
-<path d="M 712 142 L 748 176" fill="none" stroke="#65ead0" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
-<path d="M 712 242 L 748 206" fill="none" stroke="#92baff" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<!-- Step 3B: CPU -->
+<rect x="482" y="210" width="258" height="84" rx="12" fill="url(#cardBg)" stroke="#60a5fa" stroke-width="1.4"/>
+<text x="498" y="233" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.7">3B · CPU CACHE MISSES (9–13%)</text>
+<text x="498" y="257" fill="#f8fafc" font-size="15.5" font-weight="800">Ryzen 7 8C · AVX-512 Pool</text>
+<text x="498" y="279" fill="#94a3b8" font-size="12.5" font-family="'SFMono-Regular', Consolas, monospace">52.3 GB/s DDR5 · EXACT1 kernel</text>
 
-<!-- Step 4: Exact Verification & Output -->
-<rect x="754" y="102" width="174" height="176" rx="12" fill="#16253b" stroke="#4ade80" stroke-width="1.5"/>
-<text x="768" y="130" fill="#4ade80" font-size="12.5" font-weight="700">4. VERIFY &amp; EMIT</text>
-<text x="768" y="156" fill="#f3f7ff" font-size="17" font-weight="700">Lossless Output</text>
-<line x1="768" y1="168" x2="914" y2="168" stroke="#334763" stroke-width="1"/>
-<text x="768" y="192" fill="#b5c5da" font-size="13">• Full 248K LM head</text>
-<text x="768" y="213" fill="#b5c5da" font-size="13">• CUDA graphs T=1..16</text>
-<text x="768" y="234" fill="#4ade80" font-size="14" font-weight="700">→ 105–121.5 tok/s</text>
-<text x="768" y="255" fill="#b5c5da" font-size="13">• 100% exact verify</text>
+<!-- Merge arrows -->
+<path d="M 740 156 L 776 190" fill="none" stroke="#5eead4" stroke-width="2.2" marker-end="url(#am)"/>
+<path d="M 740 256 L 776 220" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#ab)"/>
 
-<!-- Bottom Tier: NVMe Direct PLE + CPU Vision -->
-<rect x="32" y="302" width="440" height="84" rx="12" fill="#16253b" stroke="#ffcb80" stroke-width="1.5"/>
-<text x="48" y="326" fill="#ffcb80" font-size="12.5" font-weight="700">ON-DEMAND NVMe STREAMING (--ple-io direct)</text>
-<text x="48" y="350" fill="#f3f7ff" font-size="16" font-weight="700">10.73 GiB PLE Table (ple-IQ4_NL.gguf)</text>
-<text x="48" y="370" fill="#b5c5da" font-size="12.5">~61K rows/s direct from SSD · Never occupies host RAM or VRAM</text>
+<!-- Step 4: Verify -->
+<rect x="782" y="116" width="182" height="178" rx="12" fill="url(#cardBg)" stroke="#4ade80" stroke-width="1.5"/>
+<text x="798" y="142" fill="#4ade80" font-size="11" font-weight="700" letter-spacing="0.8">4 · VERIFY &amp; EMIT</text>
+<text x="798" y="169" fill="#f8fafc" font-size="18" font-weight="800">Exact Output</text>
+<line x1="798" y1="181" x2="948" y2="181" stroke="#263954" stroke-width="1"/>
+<text x="798" y="205" fill="#cbd5e1" font-size="13">• Full 248K LM head</text>
+<text x="798" y="227" fill="#cbd5e1" font-size="13">• CUDA graphs T=1..16</text>
+<text x="798" y="249" fill="#cbd5e1" font-size="13">• 100% lossless verify</text>
+<text x="798" y="273" fill="#4ade80" font-size="14" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">→ 105–121.5 t/s</text>
 
-<path d="M 343 302 L 343 284" fill="none" stroke="#ffcb80" stroke-width="2" marker-end="url(#arrow-amber)"/>
+<!-- Bottom Rail: NVMe Direct PLE + CPU Vision -->
+<rect x="36" y="318" width="454" height="84" rx="12" fill="url(#cardBg)" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="54" y="342" fill="#fcd34d" font-size="11" font-weight="700" letter-spacing="0.8">ON-DEMAND NVMe STREAMING (--ple-io direct)</text>
+<text x="54" y="366" fill="#f8fafc" font-size="16" font-weight="800">10.73 GiB PLE Table (ple-IQ4_NL.gguf)</text>
+<text x="54" y="388" fill="#94a3b8" font-size="12.5">~61K rows/s direct from SSD · Zero host RAM or VRAM footprint</text>
 
-<rect x="488" y="302" width="440" height="84" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.5"/>
-<text x="504" y="326" fill="#92baff" font-size="12.5" font-weight="700">OFFLOADED MULTIMODAL VISION (strata-vision)</text>
-<text x="504" y="350" fill="#f3f7ff" font-size="16" font-weight="700">mmproj-BF16 on 8 CPU Threads · 0 MiB VRAM</text>
-<text x="504" y="370" fill="#b5c5da" font-size="12.5">Encoded on CPU (0.64 s) so 100% of VRAM stays for 128K text</text>
+<path d="M 355 318 L 355 300" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#aa)"/>
+
+<rect x="510" y="318" width="454" height="84" rx="12" fill="url(#cardBg)" stroke="#60a5fa" stroke-width="1.4"/>
+<text x="528" y="342" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.8">OFFLOADED MULTIMODAL VISION (strata-vision)</text>
+<text x="528" y="366" fill="#f8fafc" font-size="16" font-weight="800">mmproj-BF16 on 8 CPU Threads · 0 MiB VRAM</text>
+<text x="528" y="388" fill="#94a3b8" font-size="12.5">Encodes images in 0.64 s on CPU so 100% of VRAM stays for 128K text</text>
 </svg>
