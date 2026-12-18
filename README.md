@@ -2,7 +2,7 @@
 
 ![Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.34 and DFlash2](docs/images/overview.svg)
 
-**[Quick start](#quick-start)** · **[Benchmarks](#benchmarks)** · **[8 GB VRAM layout](#how-it-fits-in-8-gb-vram)** · **[128K verification](#128k-verification-88-gates)** · **[DeepSeek Harness](#deepseek-harness-dsh--compaction)** · **[Configs](configs/)** · **[Raw gate data](benchmarks/gates-strata-0.1.84-128k-live.json)**
+**[Quick start](#quick-start)** · **[Benchmarks](#benchmarks)** · **[8 GB VRAM](#how-it-fits-in-8-gb-vram)** · **[8/8 Gates](#128k-verification-88-gates)** · **[DeepSeek Harness](#deepseek-harness-dsh--compaction)** · **[Configs](configs/)** · **[Raw gates](benchmarks/gates-strata-0.1.84-128k-live.json)**
 
 Run **Qwen4-35B-A3B-Uncensored** locally on an **8 GB laptop GPU** with **128K context, 4-tier reasoning, OpenAI tool calling, CPU vision, and DeepSeek Harness (`dsh`) + compaction** using [Strata `v0.2.34`](https://github.com/Niko1221/Strata) (`0.1.84` CUDA 13 unified engine + `0.1.84` control) and [Omarchy Local AI](https://github.com/omacom/omarchy-local-ai).
 
