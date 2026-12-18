@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 276" width="960" height="276" font-family="Arial, Helvetica, sans-serif">
-<title>Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.32</title>
+<title>Qwen4-35B-A3B on RTX 4060 8 GB with Strata v0.2.34</title>
 <rect x="0" y="0" width="960" height="276" rx="16" fill="#0c1626"/>
 <text x="32" y="64" fill="#f3f7ff" font-size="42" font-weight="700">Qwen4-35B-A3B</text>
-<text x="34" y="100" fill="#65ead0" font-size="18.5" font-weight="700">Uncensored  ·  IQ3_S-RCO  ·  Strata v0.2.32 (0.1.81) + DFlash2</text>
-<text x="34" y="142" fill="#f3f7ff" font-size="22" font-weight="700">RTX 4060 Laptop GPU (8 GB VRAM)</text>
-<text x="34" y="170" fill="#b5c5da" font-size="16.5" font-weight="400">Ryzen 7 8845HS  ·  2,207 GPU Expert Slots (21.6%)  ·  128K Static KV  ·  CPU Vision</text>
+<text x="34" y="100" fill="#65ead0" font-size="17.5" font-weight="700">Uncensored · IQ3_S-RCO · Strata v0.2.34 (0.1.84) + DFlash2</text>
+<text x="34" y="138" fill="#f3f7ff" font-size="21" font-weight="700">RTX 4060 Laptop GPU (8 GB VRAM)</text>
+<text x="34" y="166" fill="#b5c5da" font-size="14.5" font-weight="400">Ryzen 7 8845HS · 2,286 GPU Slots (22.3%) · 128K KV · CPU Vision</text>
 
 <!-- Headline KPI pills -->
-<rect x="34" y="196" width="168" height="54" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="48" y="218" fill="#65ead0" font-size="19" font-weight="700">98.5–134.7 t/s</text>
-<text x="48" y="238" fill="#b5c5da" font-size="12">Live c1 / reasoning</text>
+<rect x="34" y="194" width="172" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
+<text x="48" y="218" fill="#65ead0" font-size="18.5" font-weight="700">105–121.5 t/s</text>
+<text x="48" y="238" fill="#b5c5da" font-size="12">2K sustain / reasoning</text>
 
-<rect x="214" y="196" width="164" height="54" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="228" y="218" fill="#92baff" font-size="19" font-weight="700">2,203 tok/s</text>
-<text x="228" y="238" fill="#b5c5da" font-size="12">Cold prefill (16K–57K)</text>
+<rect x="218" y="194" width="166" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
+<text x="232" y="218" fill="#92baff" font-size="18.5" font-weight="700">2,061 tok/s</text>
+<text x="232" y="238" fill="#b5c5da" font-size="12">57K prefill · 0.20s T2</text>
 
-<rect x="390" y="196" width="174" height="54" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="404" y="218" fill="#ffcb80" font-size="19" font-weight="700">0.0 MiB growth</text>
-<text x="404" y="238" fill="#b5c5da" font-size="12">86.7–90.6% GPU hit</text>
+<rect x="396" y="194" width="176" height="56" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
+<text x="410" y="218" fill="#ffcb80" font-size="18.5" font-weight="700">0.0 MiB growth</text>
+<text x="410" y="238" fill="#b5c5da" font-size="12">87.3–90.7% GPU hit</text>
 
 <!-- Isometric 3-tier memory stack (GPU / RAM / NVMe) -->
-<g transform="translate(0, 14)">
+<g transform="translate(8, 12)">
 <path d="M610 152 l145 -59 145 59 v12 l-145 59 -145 -59Z" fill="#152a42" stroke="#ffcb80" stroke-width="2"/>
 <path d="M610 152 l145 59 145 -59 M755 211v12" fill="none" stroke="#ffcb80" stroke-width="2"/>
 <path d="M610 111 l145 -59 145 59 v12 l-145 59 -145 -59Z" fill="#152a42" stroke="#92baff" stroke-width="2"/>
@@ -108,6 +108,6 @@
 <rect x="779" y="102" width="8" height="8" rx="2" fill="#35607a"/>
 <rect x="765" y="108" width="8" height="8" rx="2" fill="#35607a"/>
 <rect x="751" y="114" width="8" height="8" rx="2" fill="#35607a"/>
-<text x="755" y="244" text-anchor="middle" fill="#b5c5da" font-size="13">VRAM (Mint) · DDR5 RAM (Blue) · NVMe PLE (Amber)</text>
+<text x="755" y="244" text-anchor="middle" fill="#b5c5da" font-size="12.5">VRAM (Mint) · DDR5 RAM (Blue) · NVMe PLE (Amber)</text>
 </g>
 </svg>

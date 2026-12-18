@@ -10,6 +10,13 @@ Environment=STRATA_ENGINE_NICE=0
 Environment=STRATA_PREFILL_CPU_SHARE=auto
 Environment=STRATA_PF_FUSE_INJECT=1
 Environment=STRATA_CPU_IQ_ALL_EXACT1=1
+Environment=STRATA_NATIVE_DENSE_ARENA=1
+Environment=STRATA_ROPE_TABLE_SKIP=1
+Environment=STRATA_HC_SOA128=1
+Environment=STRATA_PF_R16=1
+Environment=STRATA_DF2_KV_FUSE=1
+Environment=STRATA_QSA_SPLIT_FUSE_Q8=1
+Environment=STRATA_ROUTER_FUSED=1
 ExecStart=%h/.local/opt/strata-control/bin/strata serve --config %h/.config/strata/strata-profile.host.json --host 127.0.0.1 --port 11435 --offline
 ExecStartPost=/bin/bash -c 'for i in $(seq 1 180); do curl -sf http://127.0.0.1:11435/v1/models >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
 TimeoutStartSec=5m

@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" font-family="Arial, Helvetica, sans-serif">
-<title>128K Production Verification Scorecard (7/7 PASS — Strata v0.2.32)</title>
-<rect x="0" y="0" width="960" height="404" rx="16" fill="#0c1626"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" width="960" height="408" font-family="Arial, Helvetica, sans-serif">
+<title>128K Production Verification Scorecard (8/8 PASS — Strata v0.2.34)</title>
+<rect x="0" y="0" width="960" height="408" rx="16" fill="#0c1626"/>
 <text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">128K Production Verification Scorecard</text>
 <rect x="768" y="20" width="160" height="32" rx="16" fill="#123829" stroke="#4ade80" stroke-width="1.5"/>
-<text x="848" y="41" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">7 / 7 GATES PASS</text>
-<text x="32" y="72" fill="#b5c5da" font-size="15.5">Measured live on local/strata-q4-lite:0.1.81-localai (Strata v0.2.32) · 18.04 GiB container RAM · 7,489 MiB flat VRAM.</text>
+<text x="848" y="41" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">8 / 8 GATES PASS</text>
+<text x="32" y="72" fill="#b5c5da" font-size="15">Measured live on local/strata-q4-lite:0.1.84-localai (Strata v0.2.34) · 17.92 GiB RAM · 7,489 MiB flat VRAM.</text>
 
+<!-- Row 1 -->
 <rect x="32" y="96" width="212" height="92" rx="10" fill="#16253b"/>
 <text x="46" y="120" fill="#b5c5da" font-size="11" font-weight="700">GATE 1 · LOAD</text>
 <rect x="192" y="107" width="40" height="17" rx="8" fill="#123829"/>
 <text x="212" y="119" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="46" y="151" fill="#65ead0" font-size="22" font-weight="700">2,207 slots</text>
-<text x="46" y="173" fill="#b5c5da" font-size="12">21.6% cache · 370 MiB free</text>
+<text x="46" y="151" fill="#65ead0" font-size="22" font-weight="700">2,286 slots</text>
+<text x="46" y="173" fill="#b5c5da" font-size="12">22.3% cache · 369 MiB free</text>
 
 <rect x="260" y="96" width="212" height="92" rx="10" fill="#16253b"/>
 <text x="274" y="120" fill="#b5c5da" font-size="11" font-weight="700">GATE 2 · CHAT</text>
 <rect x="420" y="107" width="40" height="17" rx="8" fill="#123829"/>
 <text x="440" y="119" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="274" y="151" fill="#65ead0" font-size="22" font-weight="700">0.282 s</text>
-<text x="274" y="173" fill="#b5c5da" font-size="12">Short-prompt TTFT</text>
+<text x="274" y="151" fill="#65ead0" font-size="22" font-weight="700">0.293 s</text>
+<text x="274" y="173" fill="#b5c5da" font-size="12">Short TTFT · exact stop</text>
 
 <rect x="488" y="96" width="212" height="92" rx="10" fill="#16253b"/>
 <text x="502" y="120" fill="#b5c5da" font-size="11" font-weight="700">GATE 3 · REASON</text>
 <rect x="648" y="107" width="40" height="17" rx="8" fill="#123829"/>
 <text x="668" y="119" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="502" y="151" fill="#65ead0" font-size="22" font-weight="700">134.67 tok/s</text>
+<text x="502" y="151" fill="#65ead0" font-size="22" font-weight="700">121.5 tok/s</text>
 <text x="502" y="173" fill="#b5c5da" font-size="12">Thinking ON · exact 410</text>
 
 <rect x="716" y="96" width="212" height="92" rx="10" fill="#16253b"/>
@@ -34,42 +35,44 @@
 <text x="730" y="151" fill="#65ead0" font-size="22" font-weight="700">100% exact</text>
 <text x="730" y="173" fill="#b5c5da" font-size="12">OpenAI schema + echo</text>
 
+<!-- Row 2 -->
 <rect x="32" y="202" width="212" height="92" rx="10" fill="#16253b"/>
-<text x="46" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 5A · 57K</text>
+<text x="46" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 5 · 57K–111K</text>
 <rect x="192" y="213" width="40" height="17" rx="8" fill="#123829"/>
 <text x="212" y="225" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="46" y="257" fill="#ffcb80" font-size="22" font-weight="700">2,197 tok/s</text>
-<text x="46" y="279" fill="#b5c5da" font-size="12">3/3 needles · 104.1 tok/s</text>
+<text x="46" y="257" fill="#ffcb80" font-size="22" font-weight="700">2,061 tok/s</text>
+<text x="46" y="279" fill="#b5c5da" font-size="12">6/6 needles · 0.0 MiB growth</text>
 
 <rect x="260" y="202" width="212" height="92" rx="10" fill="#16253b"/>
-<text x="274" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 5B · 111.5K</text>
+<text x="274" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 6 · 2K RUN</text>
 <rect x="420" y="213" width="40" height="17" rx="8" fill="#123829"/>
 <text x="440" y="225" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="274" y="257" fill="#ffcb80" font-size="22" font-weight="700">0.205 s T2</text>
-<text x="274" y="279" fill="#b5c5da" font-size="12">3/3 needles · 0.0 MiB growth</text>
+<text x="274" y="257" fill="#92baff" font-size="22" font-weight="700">105 / 110</text>
+<text x="274" y="279" fill="#b5c5da" font-size="12">tok/s (OFF / ON · 89.3% hit)</text>
 
 <rect x="488" y="202" width="212" height="92" rx="10" fill="#16253b"/>
-<text x="502" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 6 · 2K RUN</text>
+<text x="502" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 7 · VISION</text>
 <rect x="648" y="213" width="40" height="17" rx="8" fill="#123829"/>
 <text x="668" y="225" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="502" y="257" fill="#92baff" font-size="22" font-weight="700">103 / 111</text>
-<text x="502" y="279" fill="#b5c5da" font-size="12">tok/s (OFF / ON · 88.9% hit)</text>
+<text x="502" y="257" fill="#92baff" font-size="22" font-weight="700">0 MiB VRAM</text>
+<text x="502" y="279" fill="#b5c5da" font-size="12">0.64 s CPU · exact caption</text>
 
 <rect x="716" y="202" width="212" height="92" rx="10" fill="#16253b"/>
-<text x="730" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 7 · VISION</text>
+<text x="730" y="226" fill="#b5c5da" font-size="11" font-weight="700">GATE 8 · DSH + COMP</text>
 <rect x="876" y="213" width="40" height="17" rx="8" fill="#123829"/>
 <text x="896" y="225" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">PASS</text>
-<text x="730" y="257" fill="#92baff" font-size="22" font-weight="700">0 MiB VRAM</text>
-<text x="730" y="279" fill="#b5c5da" font-size="12">0.60 s CPU · exact caption</text>
+<text x="730" y="257" fill="#c4a7ff" font-size="22" font-weight="700">98.4% hit</text>
+<text x="730" y="279" fill="#b5c5da" font-size="12">4 efforts · 0 tool leaks</text>
 
-<rect x="32" y="308" width="896" height="74" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
-<text x="48" y="331" fill="#f3f7ff" font-size="15" font-weight="700">111.5K Multi-Turn Conversation Cache Impact (Gate 5b)</text>
-<text x="912" y="331" text-anchor="end" fill="#65ead0" font-size="14" font-weight="700">261× faster Turn-2 TTFT</text>
-<text x="48" y="354" fill="#b5c5da" font-size="13">Turn 1 Cold Prefill (111,408 tok)</text>
-<rect x="256" y="342" width="490" height="12" rx="4" fill="#ffcb80"/>
-<text x="912" y="353" text-anchor="end" fill="#f3f7ff" font-size="13" font-weight="700">53.60 s (2,078 tok/s)</text>
-<text x="48" y="373" fill="#b5c5da" font-size="13">Turn 2 Warm Reuse (host cache)</text>
-<rect x="256" y="361" width="490" height="12" rx="4" fill="#20314a"/>
-<rect x="256" y="361" width="8" height="12" rx="4" fill="#65ead0"/>
-<text x="912" y="372" text-anchor="end" fill="#65ead0" font-size="13" font-weight="700">0.205 s (205 ms)</text>
+<!-- Bottom conversation cache bar -->
+<rect x="32" y="310" width="896" height="76" rx="10" fill="#16253b" stroke="#27405e" stroke-width="1"/>
+<text x="48" y="333" fill="#f3f7ff" font-size="15" font-weight="700">111.5K Multi-Turn Conversation Cache Impact (Gate 5b)</text>
+<text x="912" y="333" text-anchor="end" fill="#65ead0" font-size="14" font-weight="700">283× faster Turn-2 TTFT</text>
+<text x="48" y="356" fill="#b5c5da" font-size="13">Turn 1 Cold Prefill (111,408 tok)</text>
+<rect x="260" y="344" width="484" height="12" rx="4" fill="#ffcb80"/>
+<text x="912" y="355" text-anchor="end" fill="#f3f7ff" font-size="13" font-weight="700">57.43 s (1,940 tok/s)</text>
+<text x="48" y="376" fill="#b5c5da" font-size="13">Turn 2 Warm Reuse (host cache)</text>
+<rect x="260" y="364" width="484" height="12" rx="4" fill="#20314a"/>
+<rect x="260" y="364" width="8" height="12" rx="4" fill="#65ead0"/>
+<text x="912" y="375" text-anchor="end" fill="#65ead0" font-size="13" font-weight="700">0.203 s (203 ms)</text>
 </svg>

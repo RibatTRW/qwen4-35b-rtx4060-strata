@@ -1,4 +1,4 @@
-"""Patch Strata 0.1.82 (v0.2.32) control server for full Local AI / sero.local-ai compatibility:
+"""Patch Strata 0.1.84 (v0.2.34) control server for full Local AI / sero.local-ai compatibility:
 1. GET /metrics: honor STRATA_METRICS_FORMAT=prometheus for scrapers (Accept: */*) while keeping JSON for
    browser Monitor tab / explicit JSON requests.
 2. Prometheus output: add process_start_time_seconds, vllm:request_prefill_kv_computed_tokens_sum,

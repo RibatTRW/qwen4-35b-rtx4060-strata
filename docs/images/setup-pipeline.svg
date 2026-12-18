@@ -1,18 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 286" width="960" height="286" font-family="Arial, Helvetica, sans-serif">
-<title>4-Step Quick Start Reproduction Pipeline</title>
+<title>4-Step Quick Start Reproduction Pipeline (Strata v0.2.34)</title>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b5c5da"/></marker></defs>
 <rect x="0" y="0" width="960" height="286" rx="16" fill="#0c1626"/>
 <text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">Quick Start Pipeline</text>
-<text x="32" y="72" fill="#b5c5da" font-size="16">From upstream downloads to a verified 128K + Vision deployment in four steps.</text>
+<text x="32" y="72" fill="#b5c5da" font-size="15.5">From upstream downloads to a verified 128K + Vision + DeepSeek Harness deployment in four steps.</text>
+
 <rect x="32" y="92" width="204" height="174" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.4"/>
 <text x="46" y="118" fill="#65ead0" font-size="12" font-weight="700">STEP 1</text>
 <text x="46" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Download</text>
 <line x1="46" y1="156" x2="222" y2="156" stroke="#334763" stroke-width="1"/>
-<text x="46" y="180" fill="#b5c5da" font-size="13">Strata v0.2.32 (0.1.81 / .82)</text>
+<text x="46" y="180" fill="#b5c5da" font-size="13">Strata v0.2.34 (0.1.84)</text>
 <text x="46" y="202" fill="#b5c5da" font-size="13">IQ3_S-RCO GGUF (aimlapi)</text>
 <text x="46" y="224" fill="#b5c5da" font-size="13">DFlash2 drafter (RadixArk)</text>
 <text x="46" y="246" fill="#b5c5da" font-size="13">mmproj-BF16 (Unsloth)</text>
-<line x1="240" y1="179" x2="258" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+
+<line x1="240" y1="179" x2="256" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+
 <rect x="262" y="92" width="204" height="174" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.4"/>
 <text x="276" y="118" fill="#92baff" font-size="12" font-weight="700">STEP 2</text>
 <text x="276" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Prepare Shards</text>
@@ -21,22 +24,26 @@
 <text x="276" y="202" fill="#b5c5da" font-size="13">Extract standalone PLE</text>
 <text x="276" y="224" fill="#b5c5da" font-size="13">Build dense pack/</text>
 <text x="276" y="246" fill="#b5c5da" font-size="13">Quantize DFlash2 selq4</text>
-<line x1="470" y1="179" x2="488" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+
+<line x1="470" y1="179" x2="486" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+
 <rect x="492" y="92" width="204" height="174" rx="12" fill="#16253b" stroke="#ffcb80" stroke-width="1.4"/>
 <text x="506" y="118" fill="#ffcb80" font-size="12" font-weight="700">STEP 3</text>
 <text x="506" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Launch Engine</text>
 <line x1="506" y1="156" x2="682" y2="156" stroke="#334763" stroke-width="1"/>
 <text x="506" y="180" fill="#b5c5da" font-size="13">Host: strata serve</text>
 <text x="506" y="202" fill="#b5c5da" font-size="13">  — or —</text>
-<text x="506" y="224" fill="#b5c5da" font-size="13">Docker: strata-q4-lite:0.1.81</text>
-<text x="506" y="246" fill="#b5c5da" font-size="13">+ Local AI Prometheus patch</text>
-<line x1="700" y1="179" x2="718" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+<text x="506" y="224" fill="#b5c5da" font-size="13">Docker: strata-q4-lite:0.1.84</text>
+<text x="506" y="246" fill="#b5c5da" font-size="13">+ Local AI &amp; DSH wiring</text>
+
+<line x1="700" y1="179" x2="716" y2="179" stroke="#b5c5da" stroke-width="2" marker-end="url(#arr)"/>
+
 <rect x="722" y="92" width="204" height="174" rx="12" fill="#16253b" stroke="#4ade80" stroke-width="1.4"/>
 <text x="736" y="118" fill="#4ade80" font-size="12" font-weight="700">STEP 4</text>
-<text x="736" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Verify 7/7 Gates</text>
+<text x="736" y="144" fill="#f3f7ff" font-size="19" font-weight="700">Verify 8/8 Gates</text>
 <line x1="736" y1="156" x2="912" y2="156" stroke="#334763" stroke-width="1"/>
 <text x="736" y="180" fill="#b5c5da" font-size="13">Run run_gates_128k.py</text>
 <text x="736" y="202" fill="#b5c5da" font-size="13">Check 57K + 111.5K needles</text>
 <text x="736" y="224" fill="#b5c5da" font-size="13">Confirm 0.0 MiB KV growth</text>
-<text x="736" y="246" fill="#b5c5da" font-size="13">Test CPU vision &amp; tools</text>
+<text x="736" y="246" fill="#b5c5da" font-size="13">Verify vision, tools &amp; DSH</text>
 </svg>

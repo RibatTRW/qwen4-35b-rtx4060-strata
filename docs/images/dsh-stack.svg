@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" width="960" height="336" font-family="Arial, Helvetica, sans-serif">
+<title>DeepSeek Harness (dsh), Compaction &amp; Omarchy Local AI Integration</title>
+<defs>
+  <marker id="dsh-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#65ead0"/>
+  </marker>
+  <marker id="dsh-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4a7ff"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="960" height="336" rx="16" fill="#0c1626"/>
+<text x="32" y="44" fill="#f3f7ff" font-size="25" font-weight="700">DeepSeek Harness (dsh) &amp; Compaction Stack</text>
+<text x="32" y="72" fill="#b5c5da" font-size="15">End-to-end agentic compatibility: 4 reasoning tiers, tool calling, CPU vision, and zero-leak local compaction.</text>
+
+<!-- Col 1: DeepSeek Harness -->
+<rect x="32" y="96" width="278" height="176" rx="12" fill="#16253b" stroke="#c4a7ff" stroke-width="1.5"/>
+<text x="48" y="122" fill="#c4a7ff" font-size="12" font-weight="700">1. AGENT HARNESS (dsh)</text>
+<text x="48" y="148" fill="#f3f7ff" font-size="18.5" font-weight="700">la-self-18701 Provider</text>
+<line x1="48" y1="160" x2="294" y2="160" stroke="#334763" stroke-width="1"/>
+<text x="48" y="184" fill="#b5c5da" font-size="13">• API: openai-completions + SSE</text>
+<text x="48" y="205" fill="#b5c5da" font-size="13">• Efforts: off · low · high · xhigh</text>
+<text x="48" y="226" fill="#b5c5da" font-size="13">• Compaction at 60% ctx (78K)</text>
+<text x="48" y="247" fill="#b5c5da" font-size="13">• Middleware: local-compaction.mjs</text>
+
+<!-- Arrow 1 -> 2 -->
+<line x1="312" y1="184" x2="338" y2="184" stroke="#c4a7ff" stroke-width="2.2" marker-end="url(#dsh-violet)"/>
+
+<!-- Col 2: Omarchy Local AI + patch_strata.py -->
+<rect x="342" y="96" width="276" height="176" rx="12" fill="#16253b" stroke="#92baff" stroke-width="1.5"/>
+<text x="358" y="122" fill="#92baff" font-size="12" font-weight="700">2. CONTROL BRIDGE</text>
+<text x="358" y="148" fill="#f3f7ff" font-size="18.5" font-weight="700">Local AI + patch_strata</text>
+<line x1="358" y1="160" x2="602" y2="160" stroke="#334763" stroke-width="1"/>
+<text x="358" y="184" fill="#b5c5da" font-size="13">• Endpoint: 127.0.0.1:18701/v1</text>
+<text x="358" y="205" fill="#b5c5da" font-size="13">• Prometheus /metrics (vLLM)</text>
+<text x="358" y="226" fill="#b5c5da" font-size="13">• 1.05 ms /v1/messages guard</text>
+<text x="358" y="247" fill="#b5c5da" font-size="13">• Access logs &amp; live token stats</text>
+
+<!-- Arrow 2 -> 3 -->
+<line x1="620" y1="184" x2="646" y2="184" stroke="#65ead0" stroke-width="2.2" marker-end="url(#dsh-mint)"/>
+
+<!-- Col 3: Strata v0.2.34 Container -->
+<rect x="650" y="96" width="278" height="176" rx="12" fill="#16253b" stroke="#65ead0" stroke-width="1.5"/>
+<text x="666" y="122" fill="#65ead0" font-size="12" font-weight="700">3. INFERENCE ENGINE</text>
+<text x="666" y="148" fill="#f3f7ff" font-size="18.5" font-weight="700">Strata v0.2.34 (0.1.84)</text>
+<line x1="666" y1="160" x2="912" y2="160" stroke="#334763" stroke-width="1"/>
+<text x="666" y="184" fill="#b5c5da" font-size="13">• 128K static q4_0 KV · 0 OOM</text>
+<text x="666" y="205" fill="#b5c5da" font-size="13">• 2,286 GPU slots + DFlash2</text>
+<text x="666" y="226" fill="#b5c5da" font-size="13">• Prefix &amp; conversation cache</text>
+<text x="666" y="247" fill="#b5c5da" font-size="13">• CPU Vision · 17.92 GiB RAM</text>
+
+<!-- Verified check pills along bottom -->
+<rect x="32" y="286" width="212" height="32" rx="8" fill="#123829" stroke="#2c6e4f" stroke-width="1"/>
+<text x="138" y="307" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700">✓ 4/4 Reasoning Efforts</text>
+
+<rect x="260" y="286" width="212" height="32" rx="8" fill="#123829" stroke="#2c6e4f" stroke-width="1"/>
+<text x="366" y="307" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700">✓ 98.4% Compaction Hit</text>
+
+<rect x="488" y="286" width="212" height="32" rx="8" fill="#123829" stroke="#2c6e4f" stroke-width="1"/>
+<text x="594" y="307" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700">✓ 0 Tool Leaks (Stop OK)</text>
+
+<rect x="716" y="286" width="212" height="32" rx="8" fill="#123829" stroke="#2c6e4f" stroke-width="1"/>
+<text x="822" y="307" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700">✓ Unit &amp; Live Tests Pass</text>
+</svg>

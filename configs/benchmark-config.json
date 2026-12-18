@@ -1,5 +1,5 @@
 {
-  "name": "best-strata-128k-v0232",
+  "name": "best-strata-128k-v0234",
   "base_url": "http://127.0.0.1:11435",
   "model": "qwen4-35b-a3b-uncensored",
   "launch": [

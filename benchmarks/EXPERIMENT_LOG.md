@@ -279,3 +279,39 @@
   - **Gate 5b (111.5K Multi-Turn Soak):** **3/3 exact needles** at `111,408` tokens, **`2,078.4 tok/s`** cold prefill (`53.603 s` TTFT, new record), **`104.71–123.23 tok/s`** cold decode, **`0.205 s` warm Turn 2 TTFT**, Turn 3 (`111,521` tokens) `78.10 tok/s`, **`370 MiB` free VRAM** (**0.0 MiB VRAM growth**, zero OOM).
   - **Gate 6 (Sustained 2,048-token Decode):** Thinking OFF **`102.69 tok/s`** (`20.805 s`), Thinking ON **`111.29 tok/s`** (`18.791 s`), GPU expert cache hit rate **`86.7–88.9%`** (+7.2 pp over `0.1.79`'s `81.7%`).
   - **Gate 7 (Vision):** PASS in **`0.60 s`** (`"A blue square sits in the center of a red background."`), `0 MiB` VRAM, container RAM **`18.04 GiB`** (`+ 7.31 GiB` VRAM = **`25.35 GiB`** combined).
+
+
+---
+
+### 2026-12-18 — Phase 5: Strata `v0.2.34` (`0.1.84` Control + `0.1.84` CUDA 13 Unified Engine) Hill-Climb, Live Qualification & DeepSeek Harness Verification
+- **Upgrade:** Upgraded host `strata-control` (`0.1.82 → 0.1.84`), host `strata-q4-lite` CUDA 13 unified engine (`0.1.81 → 0.1.84`), and clean Docker images (`local/strata-q4-lite:0.1.84` and `local/strata-q4-lite:0.1.84-localai`) from upstream [Niko1221/Strata `v0.2.34`](https://github.com/Niko1221/Strata/releases/tag/v0.2.34) (SHA-256 verified against `SHA256SUMS.txt`). Verified `patch_strata.py` applies cleanly on Control `0.1.84` with self-test pass, Prometheus `/metrics` active (`171` lines, monotonic `vllm:generation_tokens_total`), access logging firing on every `/v1/*` request, and `/v1/messages` empty-body probe rejected with HTTP 400 in **`1.05 ms`**.
+- **Wave S (`0.1.84` Baseline + `qwen4_strp_ranks.bin`, `STRATA_KQP_SPILL=1`, `STRATA_KQP_CUDA=1`, 10s cooldown):**
+  - Queue: `s-ref-0181 → s-ctl-0a → s01-strp-ranks → s-ctl-0b → s02-kqp-spill → s-ctl-0c → s03-kqp-cuda → s-ctl-0d`
+  - `s-ref-0181` (`0.1.81` champion ref): `c1 = 93.41`, `ttft = 216.8 ms`, `pp4k = 1,599.6`, `pp16k = 2,067.4`, `slots = 2,292`, `max_hit = 90.0%`, `mem = 23.05 GiB`.
+  - `s-ctl-0a / 0b / 0c / 0d` (`0.1.84` base): `c1 = 91.66 / 92.12 / 88.35 / 89.40`, `ttft = 194.3 / 196.2 / 195.3 / 195.4 ms`, `pp4k = 1,553.6 / 1,478.9 / 1,285.3 / 1,487.9`, `pp16k = 1,971.7 / 1,877.9 / 1,842.0 / 1,808.9`, `slots = 2,287`, `max_hit = 90.5%`, `mem = 23.06 GiB`.
+  - `s01-strp-ranks` (calibrated `qwen4_strp_ranks.bin` re-tested at `22.3%` Dense Arena coverage): lifted cold first-prompt hit rate (`59.0% → 67.7%`) and beat both controls on cold `ttft` (`189.0 ms` vs `194.3 / 196.2 ms`), but steady-state `c1 = 90.34` did not beat `91.66 / 92.12` since `ADAPT_FETCH=2` already converges to ~90%. **Verdict: REJECTED.**
+  - `s02-kqp-spill` (`STRATA_KQP_SPILL=1`): `c1 = 85.39` (**-5.4% regression** vs `92.12 / 88.35`), `ttft = 212.1 ms` (+8.4% worse). Pinning 457 static profile experts (`STRATA_CACHE_PIN_FRAC`) + foresight swap replaced `ADAPT_FETCH=2`, dropping warm hit rates from ~82% to ~72%. **Verdict: REJECTED.**
+  - `s03-kqp-cuda` (`STRATA_KQP_CUDA=1`): Refused by engine (`requires >=28 SMs`; RTX 4060 Laptop has `24 SMs`). **Verdict: REJECTED (hardware SM gate).**
+- **Wave T (`--prefill 6144` re-test at 2,287 slots, `STRATA_KQP_PARALLEL=1`, `STRATA_KQP_CUDA_FAST=1`, 10s cooldown):**
+  - Queue: `t-ctl-0a → t01-prefill-6144 → t-ctl-0b → t02-kqp-parallel → t-ctl-0c → t03-kqp-cuda-fast → t-ctl-0d`
+  - `t-ctl-0a / 0b / 0c / 0d`: `c1 = 85.57 / 89.96 / 88.52 / 87.62`, `ttft = 211.2 / 195.3 / 196.3 / 200.5 ms`, `pp4k = 1,432.2 / 1,475.1 / 1,476.9 / 1,487.4`, `pp16k = 1,864.2 / 1,837.9 / 1,803.1 / 1,812.8`.
+  - `t01-prefill-6144` (`--prefill 6144`): No longer clamped at 2,287 slots (borrowed `1,834` slots, unlocking non-staged 39/40-layer fused prompt kernels); beat both controls in Wave T (`c1 = 90.30`, `pp4k = 1,485.6`, `pp16k = 1,890.5` [+2.1%]). **Verdict: REPEAT in Wave U per Rule 2.**
+  - `t02-kqp-parallel` (`STRATA_KQP_PARALLEL=1`): `c1 = 90.25`, but regressed short TTFT **+11.7%** (`218.7 ms` vs `195.3 / 196.3 ms`). **Verdict: REJECTED** for `c1` single-user serving.
+  - `t03-kqp-cuda-fast` (`STRATA_KQP_CUDA_FAST=1`): `c1 = 87.06` (< `88.52 / 87.62`), `pp4k = 1,441.9` (< `1,476.9 / 1,487.4`). Targets Q2_K/Q3_K K-quants, inactive on `IQ3_S` i-quant experts. **Verdict: REJECTED.**
+- **Wave U (2× Repeat Confirmation of `--prefill 6144`, 15s cooldowns) — Phase 5 Plateau:**
+  - Queue: `u-ctl-0a → u01-pf6144-a → u-ctl-0b → u01-pf6144-b → u-ctl-0c`
+  - `u-ctl-0a / 0b / 0c`: `c1 = 91.48 / 87.28 / 85.26`, `pp4k = 1,477.3 / 1,280.0 / 1,463.9`, `pp16k = 1,845.2 / 1,740.4 / 1,807.3`.
+  - `u01-pf6144-a / b`: `c1 = 89.72 / 88.03`, `pp4k = 1,421.9 / 1,268.8` (lost on 4K prefill in both pairs), `pp16k = 1,847.7 / 1,772.4` (inside controls in pair 2), while borrowing 80% of the expert cache (`1,834` vs `1,036` slots). **Verdict: REJECTED** (`--prefill 4096` remains champion).
+- **Wave V (3×3 Interleaved Head-to-Head, 15s cooldowns — `0.1.81` Champion vs `0.1.84` Champion):**
+  - **`0.1.81` (`v-h2h-0181-a/b/c`, 3-run median / mean):** `c1 = 89.80 / 89.57 tok/s` (`89.80 / 87.94 / 90.97`), `ttft = 201.0 ms`, `pp4k = 1,464.4`, `pp16k = 1,801.6`, `startup = 12.0 s` (mean `12.33 s`), `slots = 2,292`, `max_hit = 89.6%`, `mem = 23.05 GiB`.
+  - **`0.1.84` (`v-h2h-0184-a/b/c`, 3-run median / mean):** **`c1 = 88.52 / 89.14 tok/s`** (`88.52 / 87.94 / 90.96`, exact speed parity `-0.5%` mean), `ttft = 206.3 ms` (best `193.5 ms`), `pp4k = 1,459.4` (parity), **`pp16k = 1,802.4`** (parity, peak `1,819.1`), **`startup = 12.0 s`** (mean `12.00 s`), `slots = 2,287`, **`max_hit = 90.7%`** (**+1.1 pp**), `mem = 23.07 GiB`.
+  - **Upgrade decision:** Clean speed parity on `sm_89` with all upstream `v0.2.33`/`v0.2.34` stability fixes (`#9596` native Monitor/conversation cache reporting, `#9618` `/compact` timeout fix, `#9638` learned expert profile reuse, `#9812` >64 tool-image caching, `#9850`/`#9995` clean Linux shutdown, `#9967`/`#9830` custom GGUF context fix).
+- **Live Docker `bench.py` (`live-docker-0184` on `http://127.0.0.1:18701`):**
+  - Cooled (66°C desktop load): `c1 = 86.50 tok/s` (`[110.88, 85.60, 81.54, 87.41, 97.98, 82.96]`), `pp4k = 1,822.3`, `pp16k = 1,958.7` (`2,002.4` warm run), `ttft = 200.8–217.8 ms`.
+- **Live Docker 8/8 Qualification — 128K + Vision + DeepSeek Harness & Compaction (`gates-strata-0.1.84-128k-live.json` — ALL PASS):**
+  - **Gate 1–4 (Load / Chat / Reasoning / Tools):** ALL PASS (`2,286` GPU expert slots = `22.3%` coverage, `369 MiB` free VRAM with Superwhisper active; `0.293 s` chat TTFT; **`121.50 tok/s`** reasoning decode; `XK94-BOMBAY-77` exact tool echo).
+  - **Gate 5a (57K Context Needle):** **3/3 exact needles** at `56,944` tokens, **`2,060.9 tok/s`** cold prefill (`27.631 s` TTFT), **`100.98 tok/s`** decode, `369 MiB` free VRAM.
+  - **Gate 5b (111.5K Multi-Turn Soak):** **3/3 exact needles** at `111,408` tokens, **`1,939.8 tok/s`** cold prefill (`57.433 s` TTFT), **`110.25 tok/s`** cold decode, **`0.203 s` warm Turn 2 TTFT (`283×` speedup)**, Turn 3 (`111,521` tokens) **`78.98 tok/s`**, **`369 MiB` free VRAM** (**0.0 MiB VRAM growth**, zero OOM).
+  - **Gate 6 (Sustained 2,048-token Decode):** Thinking OFF **`105.43 tok/s`** (`20.454 s`, +2.7% vs `0.1.81`), Thinking ON **`110.41 tok/s`** (`18.940 s`), live GPU expert cache hit rate **`87.3–89.3%`** (`90.7%` peak on host).
+  - **Gate 7 (CPU Vision):** PASS in **`0.64 s`** (`"A blue square is centered on a red background."`), **`0 MiB` VRAM growth**, container RAM **`17.92 GiB`** (`+ 7.31 GiB` VRAM = **`25.23 GiB`** combined).
+  - **Gate 8 (DeepSeek Harness `dsh` + Compaction):** PASS — all 4 `reasoning_effort` tiers (`off` = 0 reasoning tokens, `low`, `high`, `xhigh`) verified over `openai-completions` SSE with `include_usage`; `local-compaction.test.mjs` passed; live `BasicCompactionEngine` + `local-compaction.mjs` checkpoint request passed (`finish=stop`, `471` words `<1500`, `0` tool calls, **`249/253` = `98.4%` prompt cache reuse**, `11.20 s`).
