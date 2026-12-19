@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/GPU-RTX%204060%208%20GB-2563eb?style=flat-square&labelColor=0f172a" alt="RTX 4060 8 GB"/>
   <img src="https://img.shields.io/badge/Context-128K%20Zero--OOM-d97706?style=flat-square&labelColor=0f172a" alt="128K Zero-OOM"/>
   <a href="benchmarks/gates-strata-0.1.84-128k-live.json"><img src="https://img.shields.io/badge/Live%20Gates-8%2F8%20PASS-16a34a?style=flat-square&labelColor=0f172a" alt="8/8 Gates Pass"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7c3aed?style=flat-square&labelColor=0f172a" alt="MIT License"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-dc2626?style=flat-square&labelColor=0f172a" alt="MITNC-1.0 License"/></a>
 </p>
 
 <p>
@@ -276,7 +276,7 @@ Microbenchmarked directly (not spec sheets — see [`benchmarks/THEORY.md`](benc
 ```text
 .
 ├── README.md                              # Product landing page, benchmarks, architecture & quick start
-├── LICENSE                                # MIT License
+├── LICENSE                                # MIT + NO CLAUDE License (MITNC-1.0)
 ├── configs/
 │   ├── strata-profile.host.json           # Standalone host Strata profile
 │   ├── strata-profile.container.json      # Containerized Strata profile (with BF16 CPU vision)
@@ -306,4 +306,4 @@ Microbenchmarked directly (not spec sheets — see [`benchmarks/THEORY.md`](benc
 - **Weights & Research:** Qwen Team · [AtomicChat](https://huggingface.co/AtomicChat) · [aimlapi](https://huggingface.co/aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) (GSQ-RCO, [arXiv:2605.00649](https://arxiv.org/abs/2605.00649)) · [RadixArk](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (DFlash, [arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) · [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · QuaRot ([arXiv:2404.00456](https://arxiv.org/abs/2404.00456)) · TurboQuant ([arXiv:2504.19874](https://arxiv.org/abs/2504.19874))
 - **Benchmarking:** [Sybil Solutions (`inference-optimisation-skill`)](https://github.com/sybil-solutions/inference-optimisation-skill) (MIT)
 
-Configs, patches, and docs are released under the **MIT License** ([`LICENSE`](LICENSE)). Upstream model weights and Strata binaries remain under their respective licenses.
+Original configs, patches, scripts, benchmarks, and docs are released under the **MIT + NO CLAUDE License (`MITNC-1.0`)** ([`LICENSE`](LICENSE), `LicenseRef-MITNC-1.0`). Portions of `scripts/` (`bench.py`, `ceiling.py`, `queue.sh`) adapted from `sybil-solutions/inference-optimisation-skill` retain their upstream MIT copyright and license notice in [`LICENSE`](LICENSE); upstream model weights and Strata binaries remain under their respective licenses.
