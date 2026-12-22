@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>RTX 4060 8 GB VRAM Budget — Strata v0.2.34 Dense Arena</title>
+<title>RTX 4060 8 GB VRAM Budget — Strata v0.2.38 Dense Arena + 16K KV-Spill</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#070c16"/>
@@ -20,7 +20,7 @@
 
 <text x="36" y="40" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.1">VRAM MEMORY MAP · 8,188 MiB RTX 4060</text>
 <text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">Inside the 8 GB Budget (Zero Fragmentation)</text>
-<text x="36" y="94" fill="#94a3b8" font-size="14.5">Dense Arena + RoPE Skip reclaim ~575 MiB of VRAM waste → 3.4× larger GPU expert cache (666 → 2,286 slots).</text>
+<text x="36" y="94" fill="#94a3b8" font-size="14.5">Dense Arena + RoPE Skip + 16K KV-Spill reclaim ~1.2 GiB VRAM → 4.2× larger GPU expert cache (666 → 2,777 slots).</text>
 
 <!-- Ruler ticks (8.00 GiB = 928 px from x=36 to x=964; 116 px/GiB) -->
 <text x="36" y="116" fill="#64748b" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace">0 GiB</text>
@@ -31,25 +31,17 @@
 
 <!-- Stacked Proportional Bar -->
 <rect x="36" y="124" width="928" height="44" rx="8" fill="#152236"/>
-<!-- Dense Arena: 1.27 GiB = 147 px -->
 <rect x="36" y="124" width="147" height="44" rx="5" fill="#38bdf8"/>
 <text x="109" y="151" text-anchor="middle" fill="#07111e" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">1.27 GiB</text>
-<!-- LM Head: 0.39 GiB = 45 px -->
 <rect x="185" y="124" width="45" height="44" rx="5" fill="#818cf8"/>
-<!-- Static 128K KV: 0.75 GiB = 87 px -->
-<rect x="232" y="124" width="87" height="44" rx="5" fill="#fbbf24"/>
-<text x="275" y="151" text-anchor="middle" fill="#07111e" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.75 GiB</text>
-<!-- DFlash2: 0.35 GiB = 40 px -->
-<rect x="321" y="124" width="40" height="44" rx="5" fill="#c084fc"/>
-<!-- Expert Cache: 2.73 GiB = 317 px -->
-<rect x="363" y="124" width="317" height="44" rx="5" fill="#34d399"/>
-<text x="521" y="151" text-anchor="middle" fill="#07111e" font-size="13.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2.73 GiB · 2,286 expert slots</text>
-<!-- Graphs + Ctx: 1.82 GiB = 211 px -->
-<rect x="682" y="124" width="211" height="44" rx="5" fill="#335375"/>
-<text x="787" y="151" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Graphs + Ctx</text>
-<!-- Free headroom: 369 MiB = 69 px -->
-<rect x="895" y="124" width="69" height="44" rx="5" fill="#1e314d" stroke="#34d399" stroke-width="1"/>
-<text x="929" y="151" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">369 M</text>
+<rect x="232" y="124" width="20" height="44" rx="5" fill="#fbbf24"/>
+<rect x="254" y="124" width="41" height="44" rx="5" fill="#c084fc"/>
+<rect x="297" y="124" width="385" height="44" rx="5" fill="#34d399"/>
+<text x="489" y="151" text-anchor="middle" fill="#07111e" font-size="13.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">3.31 GiB · 2,777 expert slots (27.1%)</text>
+<rect x="684" y="124" width="217" height="44" rx="5" fill="#335375"/>
+<text x="792" y="151" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Graphs + Ctx</text>
+<rect x="903" y="124" width="61" height="44" rx="5" fill="#1e314d" stroke="#34d399" stroke-width="1"/>
+<text x="933" y="151" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">327 M</text>
 
 <!-- 6 Legend Cards -->
 <rect x="36" y="186" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
@@ -62,33 +54,33 @@
 <rect x="365" y="202" width="11" height="11" rx="3" fill="#818cf8"/>
 <text x="384" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">LM Head</text>
 <text x="635" y="212" text-anchor="end" fill="#a5b4fc" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.39 GiB</text>
-<text x="365" y="238" fill="#94a3b8" font-size="12.5">output.weight (Q6_K) + HC SoA128</text>
+<text x="365" y="238" fill="#94a3b8" font-size="12.5">output.weight (Q6_K) + HC_BF16TC</text>
 
 <rect x="666" y="186" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <rect x="680" y="202" width="11" height="11" rx="3" fill="#fbbf24"/>
-<text x="699" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">128K Static KV</text>
-<text x="950" y="212" text-anchor="end" fill="#fcd34d" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.75 GiB</text>
-<text x="680" y="238" fill="#94a3b8" font-size="12.5">q4_0 rotated · pre-allocated (0.0 MiB drift)</text>
+<text x="699" y="212" fill="#f8fafc" font-size="14.5" font-weight="700">128K Hybrid KV</text>
+<text x="950" y="212" text-anchor="end" fill="#fcd34d" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.14 GiB</text>
+<text x="680" y="238" fill="#94a3b8" font-size="12.5">16K q4_0 VRAM + 0.70 GiB pinned spill</text>
 
 <rect x="36" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <rect x="50" y="286" width="11" height="11" rx="3" fill="#c084fc"/>
 <text x="69" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">DFlash2 Drafter</text>
 <text x="320" y="296" text-anchor="end" fill="#d8b4fe" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.35 GiB</text>
-<text x="50" y="322" fill="#94a3b8" font-size="12.5">selq4 + 40.5K EN vocab + DF2_KV_FUSE</text>
+<text x="50" y="322" fill="#94a3b8" font-size="12.5">selq4 + 40.5K EN vocab · 296 MiB core</text>
 
 <rect x="351" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#23484f" stroke-width="1"/>
 <rect x="365" y="286" width="11" height="11" rx="3" fill="#34d399"/>
 <text x="384" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">GPU Expert Cache</text>
-<text x="635" y="296" text-anchor="end" fill="#5eead4" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2.73 GiB</text>
-<text x="365" y="322" fill="#94a3b8" font-size="12.5">2,286 slots (22.3%) · 87.3–90.7% hit rate</text>
+<text x="635" y="296" text-anchor="end" fill="#5eead4" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">3.31 GiB</text>
+<text x="365" y="322" fill="#94a3b8" font-size="12.5">2,777 slots (27.1%) · 88.2–93.7% hit rate</text>
 
 <rect x="666" y="270" width="298" height="72" rx="10" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <rect x="680" y="286" width="11" height="11" rx="3" fill="#335375"/>
 <text x="699" y="296" fill="#f8fafc" font-size="14.5" font-weight="700">CUDA Graphs + Ctx</text>
-<text x="950" y="296" text-anchor="end" fill="#93c5fd" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">~1.82 GiB</text>
+<text x="950" y="296" text-anchor="end" fill="#93c5fd" font-size="14.5" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">~1.89 GiB</text>
 <text x="680" y="322" fill="#94a3b8" font-size="12.5">8 CUDA graphs (T=1..7, 16) + runtime</text>
 
 <!-- Bottom zero-OOM guarantee pill -->
 <rect x="36" y="354" width="928" height="30" rx="8" fill="#0d2926" stroke="#1e5c4d" stroke-width="1"/>
-<text x="500" y="374" text-anchor="middle" fill="#5eead4" font-size="12.5" font-weight="700">✓ ZERO-OOM GUARANTEE · Static q4_0 KV + CPU Vision (0 MiB VRAM) + --vram-reserve-mib 256 keeps 369 MiB free at 111.5K</text>
+<text x="500" y="374" text-anchor="middle" fill="#5eead4" font-size="12.5" font-weight="700">✓ ZERO-OOM GUARANTEE · Hybrid q4_0 KV (--kv-resident 16384) + CPU Vision (0 MiB VRAM) keeps 327 MiB free at 111.5K</text>
 </svg>

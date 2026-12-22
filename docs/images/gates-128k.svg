@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 424" width="1000" height="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>128K Production Verification Scorecard — 8/8 PASS on Strata v0.2.34</title>
+<title>128K Production Verification Scorecard — 8/8 PASS on Strata v0.2.38</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#070c16"/>
@@ -22,33 +22,33 @@
 <rect x="0" y="0" width="1000" height="424" rx="18" fill="url(#dotGrid)"/>
 <rect x="0.75" y="0.75" width="998.5" height="422.5" rx="17.5" fill="none" stroke="#1e314d" stroke-width="1.5"/>
 
-<text x="36" y="40" fill="#4ade80" font-size="11" font-weight="700" letter-spacing="1.1">LIVE DOCKER ACCEPTANCE SUITE · STRATA v0.2.34</text>
+<text x="36" y="40" fill="#4ade80" font-size="11" font-weight="700" letter-spacing="1.1">LIVE DOCKER ACCEPTANCE SUITE · STRATA v0.2.38</text>
 <text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">128K Production Verification Scorecard</text>
 <rect x="794" y="28" width="170" height="36" rx="18" fill="#0d2f24" stroke="#34d399" stroke-width="1.5"/>
 <circle cx="815" cy="46" r="4.5" fill="#4ade80"/>
 <text x="886" y="51" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="800" letter-spacing="0.4">8 / 8 GATES PASS</text>
-<text x="36" y="94" fill="#94a3b8" font-size="14">Verified live on local/strata-q4-lite:0.1.84-localai · 17.92 GiB container RAM · 7,489 MiB flat VRAM.</text>
+<text x="36" y="94" fill="#94a3b8" font-size="14">Verified live on local/strata-q4-lite:0.1.89-localai · 17.37 GiB container RAM · 7,531 MiB flat VRAM.</text>
 
 <!-- Row 1: 4 cards (w=220, gap=16) -->
 <rect x="36" y="114" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <text x="50" y="137" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 1 · LOAD</text>
 <rect x="202" y="124" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="223" y="137" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
-<text x="50" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,286 slots</text>
-<text x="50" y="193" fill="#cbd5e1" font-size="12">22.3% cache · 369 MiB free</text>
+<text x="50" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,777 slots</text>
+<text x="50" y="193" fill="#cbd5e1" font-size="12">27.1% cache · 327 MiB free</text>
 
 <rect x="272" y="114" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <text x="286" y="137" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 2 · CHAT</text>
 <rect x="438" y="124" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="459" y="137" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
-<text x="286" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.293 s</text>
-<text x="286" y="193" fill="#cbd5e1" font-size="12">Short TTFT · exact stop</text>
+<text x="286" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.222 s</text>
+<text x="286" y="193" fill="#cbd5e1" font-size="12">Short TTFT (-24%) · stop OK</text>
 
 <rect x="508" y="114" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <text x="522" y="137" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 3 · REASON</text>
 <rect x="674" y="124" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="695" y="137" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
-<text x="522" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">121.5 t/s</text>
+<text x="522" y="170" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">143.9 t/s</text>
 <text x="522" y="193" fill="#cbd5e1" font-size="12">Thinking ON · exact 410</text>
 
 <rect x="744" y="114" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
@@ -63,22 +63,22 @@
 <text x="50" y="243" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 5 · 57K–111K</text>
 <rect x="202" y="230" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="223" y="243" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
-<text x="50" y="276" fill="#fcd34d" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,061 t/s</text>
+<text x="50" y="276" fill="#fcd34d" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,378 t/s</text>
 <text x="50" y="299" fill="#cbd5e1" font-size="12">6/6 needles · 0.0 MiB drift</text>
 
 <rect x="272" y="220" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <text x="286" y="243" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 6 · 2K RUN</text>
 <rect x="438" y="230" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="459" y="243" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
-<text x="286" y="276" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">105 / 110</text>
-<text x="286" y="299" fill="#cbd5e1" font-size="12">tok/s (OFF / ON · 89.3% hit)</text>
+<text x="286" y="276" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">115 / 112</text>
+<text x="286" y="299" fill="#cbd5e1" font-size="12">tok/s (OFF / ON · 90.3% hit)</text>
 
 <rect x="508" y="220" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#233752" stroke-width="1"/>
 <text x="522" y="243" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 7 · VISION</text>
 <rect x="674" y="230" width="42" height="18" rx="9" fill="#0f3326"/>
 <text x="695" y="243" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">PASS</text>
 <text x="522" y="276" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0 MiB VRAM</text>
-<text x="522" y="299" fill="#cbd5e1" font-size="12">0.64 s CPU · exact caption</text>
+<text x="522" y="299" fill="#cbd5e1" font-size="12">0.75 s CPU · exact caption</text>
 
 <rect x="744" y="220" width="220" height="94" rx="12" fill="url(#cardBg)" stroke="#382c59" stroke-width="1"/>
 <text x="758" y="243" fill="#c4b5fd" font-size="10.5" font-weight="700" letter-spacing="0.7">GATE 8 · DSH + COMP</text>
@@ -91,14 +91,14 @@
 <rect x="36" y="328" width="928" height="76" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
 <text x="54" y="352" fill="#f8fafc" font-size="14.5" font-weight="700">111.5K Multi-Turn Conversation Cache Impact (Gate 5b)</text>
 <rect x="760" y="336" width="188" height="22" rx="11" fill="#0d2f24" stroke="#22634c" stroke-width="1"/>
-<text x="854" y="351" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">283× FASTER TURN-2</text>
+<text x="854" y="351" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">241× FASTER TURN-2</text>
 
 <text x="54" y="375" fill="#94a3b8" font-size="12.5">Turn 1 Cold Prefill (111,408 tok)</text>
 <rect x="272" y="363" width="490" height="12" rx="4" fill="url(#barAmber)"/>
-<text x="948" y="374" text-anchor="end" fill="#f1f5f9" font-size="13" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">57.43 s (1,940 t/s)</text>
+<text x="948" y="374" text-anchor="end" fill="#f1f5f9" font-size="13" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">47.90 s (2,326 t/s)</text>
 
 <text x="54" y="395" fill="#94a3b8" font-size="12.5">Turn 2 Warm Reuse (host cache)</text>
 <rect x="272" y="383" width="490" height="12" rx="4" fill="#17263d"/>
 <rect x="272" y="383" width="10" height="12" rx="4" fill="#34d399"/>
-<text x="948" y="394" text-anchor="end" fill="#5eead4" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.203 s (203 ms)</text>
+<text x="948" y="394" text-anchor="end" fill="#5eead4" font-size="13" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">0.199 s (199 ms)</text>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>Qwen4-35B-A3B-Uncensored on an 8 GB RTX 4060 — Strata v0.2.34</title>
+<title>Qwen4-35B-A3B-Uncensored on an 8 GB RTX 4060 — Strata v0.2.38</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#070c16"/>
@@ -39,7 +39,7 @@
 <!-- Top eyebrow pill -->
 <rect x="36" y="28" width="336" height="24" rx="12" fill="#0f2336" stroke="#244866" stroke-width="1"/>
 <circle cx="51" cy="40" r="4" fill="#34d399"/>
-<text x="63" y="44" fill="#94f7e4" font-size="11" font-weight="700" letter-spacing="0.9">STRATA v0.2.34 (0.1.84) · PRODUCTION RECIPE</text>
+<text x="63" y="44" fill="#94f7e4" font-size="11" font-weight="700" letter-spacing="0.9">STRATA v0.2.38 (0.1.89) · PRODUCTION RECIPE</text>
 
 <!-- Main headline -->
 <text x="36" y="100" fill="#f8fafc" font-size="38" font-weight="800" letter-spacing="-0.7">Qwen4-35B-A3B-Uncensored</text>
@@ -50,20 +50,20 @@
 <rect x="36" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
 <rect x="46" y="190" width="114" height="3" rx="1.5" fill="#34d399"/>
 <text x="48" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">DECODE SPEED</text>
-<text x="48" y="244" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">110.4</text>
-<text x="48" y="263" fill="#cbd5e1" font-size="11.5">tok/s 2K (121.5 peak)</text>
+<text x="48" y="244" fill="#5eead4" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">115.4</text>
+<text x="48" y="263" fill="#cbd5e1" font-size="11.5">tok/s 2K (143.9 peak)</text>
 
 <rect x="180" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
 <rect x="190" y="190" width="114" height="3" rx="1.5" fill="#60a5fa"/>
 <text x="192" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">COLD PREFILL</text>
-<text x="192" y="244" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,061</text>
-<text x="192" y="263" fill="#cbd5e1" font-size="11.5">tok/s at 57K (3.7×)</text>
+<text x="192" y="244" fill="#93c5fd" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">2,418</text>
+<text x="192" y="263" fill="#cbd5e1" font-size="11.5">tok/s 16K · 2,378 57K</text>
 
 <rect x="324" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
 <rect x="334" y="190" width="114" height="3" rx="1.5" fill="#fbbf24"/>
 <text x="336" y="213" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">111.5K TURN-2</text>
-<text x="336" y="244" fill="#fcd34d" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">203 ms</text>
-<text x="336" y="263" fill="#cbd5e1" font-size="11.5">283× warm cache hit</text>
+<text x="336" y="244" fill="#fcd34d" font-size="22" font-weight="800" font-family="'SFMono-Regular', Consolas, monospace">199 ms</text>
+<text x="336" y="263" fill="#cbd5e1" font-size="11.5">241× warm cache hit</text>
 
 <rect x="468" y="190" width="134" height="86" rx="12" fill="url(#cardBg)" stroke="#243854" stroke-width="1"/>
 <rect x="478" y="190" width="114" height="3" rx="1.5" fill="#a78bfa"/>
@@ -83,13 +83,13 @@
   <path d="M610 88 l140 -56 140 56 v12 l-140 56 -140 -56Z" fill="#112a3d" stroke="#5eead4" stroke-width="2"/>
   <path d="M610 88 l140 56 140 -56 M750 144v12" fill="none" stroke="#5eead4" stroke-width="2"/>
 
-  <!-- Hot GPU Expert Cache matrix on top face -->
+  <!-- Hot GPU Expert Cache matrix on top face (denser mint fill reflecting 27.1% coverage) -->
   <g opacity="0.95">
     <rect x="746" y="42" width="7" height="7" rx="1.8" fill="#5eead4"/>
-    <rect x="732" y="48" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="732" y="48" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="718" y="54" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="704" y="60" width="7" height="7" rx="1.8" fill="#264b63"/>
-    <rect x="690" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="690" y="66" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="676" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="662" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="648" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
@@ -97,15 +97,15 @@
     <rect x="760" y="48" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="746" y="54" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="732" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
-    <rect x="718" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="66" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="704" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="690" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
-    <rect x="676" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="676" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="662" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
 
     <rect x="774" y="54" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="760" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
-    <rect x="746" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="746" y="66" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="732" y="72" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="718" y="78" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="704" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
@@ -113,18 +113,18 @@
     <rect x="676" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
 
     <rect x="788" y="60" width="7" height="7" rx="1.8" fill="#5eead4"/>
-    <rect x="774" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="774" y="66" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="760" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="746" y="78" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="732" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
-    <rect x="718" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="718" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="704" y="96" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="690" y="102" width="7" height="7" rx="1.8" fill="#264b63"/>
 
     <rect x="802" y="66" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="788" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="774" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
-    <rect x="760" y="84" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="760" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="746" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="732" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="718" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
@@ -133,13 +133,13 @@
     <rect x="816" y="72" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="802" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="788" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
-    <rect x="774" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="774" y="90" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="760" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="746" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="732" y="108" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="718" y="114" width="7" height="7" rx="1.8" fill="#5eead4"/>
 
-    <rect x="830" y="78" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="830" y="78" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="816" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="802" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="788" y="96" width="7" height="7" rx="1.8" fill="#5eead4"/>
@@ -150,7 +150,7 @@
 
     <rect x="844" y="84" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="830" y="90" width="7" height="7" rx="1.8" fill="#264b63"/>
-    <rect x="816" y="96" width="7" height="7" rx="1.8" fill="#264b63"/>
+    <rect x="816" y="96" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="802" y="102" width="7" height="7" rx="1.8" fill="#5eead4"/>
     <rect x="788" y="108" width="7" height="7" rx="1.8" fill="#264b63"/>
     <rect x="774" y="114" width="7" height="7" rx="1.8" fill="#5eead4"/>
@@ -160,7 +160,7 @@
 
   <!-- Crisp bottom legend for the 3 tiers -->
   <circle cx="628" cy="262" r="4" fill="#5eead4"/>
-  <text x="638" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">VRAM · 2,286 slots</text>
+  <text x="638" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">VRAM · 2,777 slots</text>
   <circle cx="764" cy="262" r="4" fill="#60a5fa"/>
   <text x="774" y="266" fill="#cbd5e1" font-size="11.5" font-weight="600">DDR5</text>
   <circle cx="826" cy="262" r="4" fill="#fbbf24"/>

@@ -1,0 +1,103 @@
+{
+  "base": "http://127.0.0.1:18701",
+  "model": "qwen4-35b-a3b-uncensored",
+  "gate1_load": {
+    "pass": true,
+    "models": [
+      "qwen4-35b-a3b-uncensored"
+    ]
+  },
+  "gate2_chat": {
+    "pass": true,
+    "finish": "stop",
+    "content": "The capital of Japan is Tokyo.",
+    "ttft_s": 0.222
+  },
+  "gate3_reasoning": {
+    "pass": true,
+    "has_reasoning": true,
+    "reasoning_chars": 113,
+    "content_tail": "tiply:**\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = **391**\n\n**Step 2 \u2014 Add:**\n391 + 19 = **410**\n\n## Final Answer\n\n**410**",
+    "decode_tps": 143.91
+  },
+  "gate4_tools": {
+    "pass": true,
+    "tool_calls": 1,
+    "final_content": "The exact badge code for **sirmeme** is:\n\n**`XK94-BOMBAY-77`**"
+  },
+  "gate5a_60k_ctx": {
+    "pass": true,
+    "prompt_tokens": 56944,
+    "ttft_s": 23.949,
+    "prefill_tps": 2377.7,
+    "decode_tps": 116.31,
+    "retrieval": "3/3",
+    "gpu": "7531 MiB, 327 MiB, 72.98, 72.10 W"
+  },
+  "gate5b_115k_soak": {
+    "pass": true,
+    "prompt_tokens": 111408,
+    "cold_ttft_s": 47.904,
+    "cold_prefill_tps": 2325.7,
+    "cold_decode_tps": 109.08,
+    "retrieval": "3/3",
+    "codes": [
+      "9P9TCQFJ",
+      "3YHWC1MM",
+      "6PO3C9MP"
+    ],
+    "t2_ttft_s": 0.199,
+    "t2_ok": true,
+    "t3_pt": 111525,
+    "t3_decode_tps": 85.55,
+    "t3_ok": true,
+    "gpu": "7531 MiB, 327 MiB, 83.11, 85.97 W"
+  },
+  "gate6_speed": {
+    "pass": true,
+    "thinking_off_tps": 115.42,
+    "thinking_off_tokens": 2048,
+    "thinking_off_wall_s": 18.068,
+    "thinking_on_tps": 111.79,
+    "thinking_on_tokens": 2048,
+    "thinking_on_wall_s": 18.606
+  },
+  "telemetry": {
+    "gpu": "7531 MiB, 327 MiB, 87.27, 83.21 W",
+    "mem_gib": null,
+    "container_ram_gib": 17.46,
+    "gpu_expert_slots": 2777,
+    "gpu_expert_coverage_pct": 27.1,
+    "peak_decode_hit_pct": 93.7,
+    "prometheus_metrics_lines": 177,
+    "anthropic_empty_probe_ms": 0.75
+  },
+  "all_pass": true,
+  "gate7_vision": {
+    "pass": true,
+    "wall_s": 0.745,
+    "ttft_s": 0.592,
+    "vram_growth_mib": 0,
+    "content": "A blue square is centered within a larger red square."
+  },
+  "gate8_dsh_compaction": {
+    "pass": true,
+    "reasoning_efforts_pass": [
+      "off",
+      "low",
+      "high",
+      "xhigh"
+    ],
+    "unit_test": "local-compaction.test.mjs PASS",
+    "live_compaction": {
+      "pass": true,
+      "finish": "stop",
+      "words": 945,
+      "tool_calls": 0,
+      "cached_tokens": 247,
+      "prompt_tokens": 251,
+      "reasoning_tokens": 265,
+      "wall_s": 17.81
+    }
+  }
+}
