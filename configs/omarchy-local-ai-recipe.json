@@ -6,7 +6,7 @@
     "engine": "strata",
     "launch": {
       "backend": "nvidia",
-      "image": "local/strata-q4-lite:0.1.84-localai",
+      "image": "local/strata-q4-lite:0.1.89-localai",
       "entrypoint": "/opt/strata/entrypoint.sh",
       "args": [
         "--config",
@@ -27,16 +27,11 @@
         "STRATA_METRICS_FORMAT": "prometheus",
         "STRATA_SM89_PERF": "1",
         "STRATA_ENGINE_NICE": "0",
-        "STRATA_PREFILL_CPU_SHARE": "auto",
-        "STRATA_PF_FUSE_INJECT": "1",
-        "STRATA_CPU_IQ_ALL_EXACT1": "1",
         "STRATA_NATIVE_DENSE_ARENA": "1",
         "STRATA_ROPE_TABLE_SKIP": "1",
-        "STRATA_HC_SOA128": "1",
         "STRATA_PF_R16": "1",
-        "STRATA_DF2_KV_FUSE": "1",
-        "STRATA_QSA_SPLIT_FUSE_Q8": "1",
-        "STRATA_ROUTER_FUSED": "1"
+        "STRATA_PF_FUSE_INJECT": "1",
+        "STRATA_PREFILL_CPU_SHARE": "0"
       },
       "port": 8080,
       "ctx": 131072,
@@ -46,7 +41,7 @@
       "cards": 1,
       "config": {
         "at": "/run/strata-profile.json",
-        "text": "{\n  \"exe\": \"/opt/strata/engine/strata\",\n  \"args\": [\n    \"--pack\",\n    \"/models/pack\",\n    \"--native\",\n    \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"--native-dense-gguf\",\n    \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"--ple-gguf\",\n    \"/models/ple-IQ4_NL.gguf\",\n    \"--expert-profile\",\n    \"/models/prepared/expert-profile-40x256.bin\",\n    \"--expert-cache\",\n    \"auto\",\n    \"--prefill\",\n    \"4096\",\n    \"--vram-reserve-mib\",\n    \"256\",\n    \"--kv\",\n    \"q4_0\",\n    \"--max-context\",\n    \"131072\",\n    \"--draft\",\n    \"dflash2\",\n    \"--draft-model\",\n    \"/models/prepared/qwen4-35b-a3b-dflash2.q4_0-selq4.pack\",\n    \"--draft-tap\",\n    \"block-input\",\n    \"--draft-fallback\",\n    \"none\",\n    \"--mtp-draft-vocab\",\n    \"/opt/strata/control/data/draft_vocab_en.bin\",\n    \"--spec\",\n    \"5\",\n    \"--draft-conf\",\n    \"0.5\",\n    \"--lookup-max-t\",\n    \"16\",\n    \"--prompt-cache\",\n    \"4\",\n    \"--prompt-cache-spread\",\n    \"--conversation-cache-slots\",\n    \"2\",\n    \"--conversation-cache-min-tokens\",\n    \"4096\",\n    \"--conversation-cache-mib\",\n    \"1536\",\n    \"--vision\"\n  ],\n  \"cwd\": \"/opt/strata/control\",\n  \"tokenizer\": \"/models/pack/tokenizer\",\n  \"model_name\": \"qwen4-35b-a3b-uncensored\",\n  \"arch\": \"qwen4exp_q4_lite\",\n  \"log\": \"/tmp/strata-engine.log\",\n  \"lib_dirs\": [\n    \"/opt/strata/engine\"\n  ],\n  \"port\": 8080,\n  \"drafting\": \"dflash2\",\n  \"effort\": \"high\",\n  \"thinking\": \"on\",\n  \"ui_thinking_written\": \"on\",\n  \"own_gguf_dir\": \"/models\",\n  \"gpu\": 0,\n  \"gpus_asked\": true,\n  \"shape_title\": \"Qwen Qwen4-35B-A3B\",\n  \"custom\": true,\n  \"display_name\": \"Qwen4-35B-Uncensored-1.8-IQ3_S-RCO\",\n  \"base_family\": \"qwen4-35b-a3b\",\n  \"base_model\": \"GSQ-RCO-IQ3_S\",\n  \"custom_bytes\": 16613949728,\n  \"custom_source\": \"/models\",\n  \"state_epoch\": 1,\n  \"host\": \"0.0.0.0\",\n  \"open_browser\": false,\n  \"allowed_hosts\": [\n    \"engine\",\n    \"localhost\",\n    \"127.0.0.1\"\n  ],\n  \"kv_hint\": \"--kv-cache-dtype q4_0 \",\n  \"vision\": {\n    \"exe\": \"/opt/strata/engine/strata-vision\",\n    \"mmproj\": \"/models/mmproj-Qwen4-35B-A3B-BF16.gguf\",\n    \"model\": \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"gpu\": false,\n    \"max_tokens\": 1024,\n    \"threads\": 8\n  }\n}"
+        "text": "{\n  \"exe\": \"/opt/strata/engine/strata\",\n  \"args\": [\n    \"--pack\",\n    \"/models/pack\",\n    \"--native\",\n    \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"--native-dense-gguf\",\n    \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"--ple-gguf\",\n    \"/models/ple-IQ4_NL.gguf\",\n    \"--expert-profile\",\n    \"/models/prepared/expert-profile-40x256.bin\",\n    \"--expert-cache\",\n    \"auto\",\n    \"--prefill\",\n    \"6144\",\n    \"--vram-reserve-mib\",\n    \"256\",\n    \"--kv\",\n    \"q4_0\",\n    \"--kv-resident\",\n    \"16384\",\n    \"--max-context\",\n    \"131072\",\n    \"--draft\",\n    \"dflash2\",\n    \"--draft-model\",\n    \"/models/prepared/qwen4-35b-a3b-dflash2.q4_0-selq4.pack\",\n    \"--draft-tap\",\n    \"block-input\",\n    \"--draft-fallback\",\n    \"none\",\n    \"--mtp-draft-vocab\",\n    \"/opt/strata/control/data/draft_vocab_en.bin\",\n    \"--spec\",\n    \"5\",\n    \"--draft-conf\",\n    \"0.5\",\n    \"--lookup-max-t\",\n    \"16\",\n    \"--prompt-cache\",\n    \"4\",\n    \"--prompt-cache-spread\",\n    \"--conversation-cache-slots\",\n    \"2\",\n    \"--conversation-cache-min-tokens\",\n    \"4096\",\n    \"--conversation-cache-mib\",\n    \"1536\",\n    \"--vision\"\n  ],\n  \"cwd\": \"/opt/strata/control\",\n  \"tokenizer\": \"/models/pack/tokenizer\",\n  \"model_name\": \"qwen4-35b-a3b-uncensored\",\n  \"arch\": \"qwen4exp_q4_lite\",\n  \"log\": \"/tmp/strata-engine.log\",\n  \"lib_dirs\": [\n    \"/opt/strata/engine\"\n  ],\n  \"port\": 8080,\n  \"drafting\": \"dflash2\",\n  \"effort\": \"high\",\n  \"thinking\": \"on\",\n  \"ui_thinking_written\": \"on\",\n  \"own_gguf_dir\": \"/models\",\n  \"gpu\": 0,\n  \"gpus_asked\": true,\n  \"shape_title\": \"Qwen Qwen4-35B-A3B\",\n  \"custom\": true,\n  \"display_name\": \"Qwen4-35B-Uncensored-1.8-IQ3_S-RCO\",\n  \"base_family\": \"qwen4-35b-a3b\",\n  \"base_model\": \"GSQ-RCO-IQ3_S\",\n  \"custom_bytes\": 16613949728,\n  \"custom_source\": \"/models\",\n  \"state_epoch\": 1,\n  \"host\": \"0.0.0.0\",\n  \"open_browser\": false,\n  \"allowed_hosts\": [\n    \"engine\",\n    \"localhost\",\n    \"127.0.0.1\"\n  ],\n  \"kv_hint\": \"--kv-cache-dtype q4_0 \",\n  \"vision\": {\n    \"exe\": \"/opt/strata/engine/strata-vision\",\n    \"mmproj\": \"/models/mmproj-Qwen4-35B-A3B-BF16.gguf\",\n    \"model\": \"/models/prepared/trunk40-IQ3_S-RCO.gguf\",\n    \"gpu\": false,\n    \"max_tokens\": 1024,\n    \"threads\": 8\n  }\n}"
       },
       "weights": [
         {
@@ -58,17 +53,17 @@
         "host_ram_gb": 16,
         "disk_gb": 27
       },
-      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.84 CUDA 13 / Control 0.1.84 (v0.2.34, 128K static q4_0 KV, --prefill 4096, --vram-reserve-mib 256 [2,286 GPU expert slots = 22.3% coverage], STRATA_SM89_PERF=1 STRATA_PREFILL_CPU_SHARE=auto STRATA_PF_FUSE_INJECT=1 STRATA_CPU_IQ_ALL_EXACT1=1 STRATA_NATIVE_DENSE_ARENA=1 STRATA_ROPE_TABLE_SKIP=1 STRATA_HC_SOA128=1 STRATA_PF_R16=1 STRATA_DF2_KV_FUSE=1 STRATA_QSA_SPLIT_FUSE_Q8=1 STRATA_ROUTER_FUSED=1, BF16 CPU vision encoder, DeepSeek Harness + compaction verified)."
+      "setup": "aimlapi/Qwen4-35B-A3B-Uncensored-1.8 IQ3_S-RCO (16.1 GB trunk + 11.5 GB IQ4_NL PLE) + RadixArk DFlash2 selq4 drafter (357 MiB VRAM, --spec 5 --draft-conf 0.5 --lookup-max-t 16) on Strata 0.1.89 CUDA 13 / Control 0.1.90 (v0.2.38, 128K q4_0 KV with --kv-resident 16384 host-pinned spill, --prefill 6144, --vram-reserve-mib 256 [2,777 GPU expert slots = 27.1% coverage], STRATA_SM89_PERF=1 STRATA_ENGINE_NICE=0 STRATA_NATIVE_DENSE_ARENA=1 STRATA_ROPE_TABLE_SKIP=1 STRATA_PF_R16=1 STRATA_PF_FUSE_INJECT=1 STRATA_PREFILL_CPU_SHARE=0, BF16 CPU vision encoder, DeepSeek Harness + compaction verified)."
     },
     "proof": [
       {
-        "at": "2026-12-18",
+        "at": "2026-12-22",
         "gates": "load chat reasoning tools context-57k context-111k speed vision dsh-compaction",
         "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
         "on": "owner",
-        "prefill": 2061,
+        "prefill": 2378,
         "served": "qwen4-35b-a3b-uncensored",
-        "tps": 110.4
+        "tps": 115.4
       }
     ]
   }

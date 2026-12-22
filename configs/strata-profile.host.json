@@ -14,11 +14,13 @@
     "--expert-cache",
     "auto",
     "--prefill",
-    "4096",
+    "6144",
     "--vram-reserve-mib",
     "256",
     "--kv",
     "q4_0",
+    "--kv-resident",
+    "16384",
     "--max-context",
     "131072",
     "--draft",
@@ -79,15 +81,10 @@
   "env": {
     "STRATA_SM89_PERF": "1",
     "STRATA_ENGINE_NICE": "0",
-    "STRATA_PREFILL_CPU_SHARE": "auto",
-    "STRATA_PF_FUSE_INJECT": "1",
-    "STRATA_CPU_IQ_ALL_EXACT1": "1",
     "STRATA_NATIVE_DENSE_ARENA": "1",
     "STRATA_ROPE_TABLE_SKIP": "1",
-    "STRATA_HC_SOA128": "1",
     "STRATA_PF_R16": "1",
-    "STRATA_DF2_KV_FUSE": "1",
-    "STRATA_QSA_SPLIT_FUSE_Q8": "1",
-    "STRATA_ROUTER_FUSED": "1"
+    "STRATA_PF_FUSE_INJECT": "1",
+    "STRATA_PREFILL_CPU_SHARE": "0"
   }
 }

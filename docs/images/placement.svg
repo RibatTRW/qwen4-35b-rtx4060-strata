@@ -20,7 +20,7 @@
 
 <text x="36" y="40" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.1">THREE-TIER PLACEMENT</text>
 <text x="36" y="69" fill="#f8fafc" font-size="25" font-weight="800" letter-spacing="-0.4">Where a 35B Model Lives on an 8 GB Laptop</text>
-<text x="36" y="95" fill="#94a3b8" font-size="14.5">Strata caches only the hottest 22.3% of experts on the GPU — yet serves 87.3–90.7% of all decode lookups from VRAM.</text>
+<text x="36" y="95" fill="#94a3b8" font-size="14.5">Strata caches the hottest 27.1% of experts on the GPU — yet serves 88.2–93.7% of all decode lookups from VRAM.</text>
 
 <!-- Card 1: RTX 4060 -->
 <rect x="36" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#23484f" stroke-width="1.4"/>
@@ -30,11 +30,11 @@
 <text x="276" y="145" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">234 GB/s</text>
 <text x="54" y="178" fill="#f8fafc" font-size="22" font-weight="800">RTX 4060 · 8 GB</text>
 <line x1="54" y1="194" x2="316" y2="194" stroke="#233752" stroke-width="1"/>
-<text x="54" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">2,286 adaptive expert slots</text>
-<text x="54" y="248" fill="#cbd5e1" font-size="14">Static 128K q4_0 KV cache</text>
+<text x="54" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">2,777 adaptive expert slots</text>
+<text x="54" y="248" fill="#cbd5e1" font-size="14">16K q4_0 VRAM KV + host spill</text>
 <text x="54" y="274" fill="#cbd5e1" font-size="14">Dense Arena slab + Q6_K LM head</text>
 <text x="54" y="300" fill="#cbd5e1" font-size="14">DFlash2 selq4 drafter (357 MiB)</text>
-<text x="54" y="325" fill="#5eead4" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">7,489 MiB flat · 369 MiB free</text>
+<text x="54" y="325" fill="#5eead4" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">7,531 MiB flat · 327 MiB free</text>
 
 <!-- Card 2: Ryzen 7 DDR5 -->
 <rect x="351" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#233c63" stroke-width="1.4"/>
@@ -44,11 +44,11 @@
 <text x="589" y="145" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">52.3 GB/s</text>
 <text x="369" y="178" fill="#f8fafc" font-size="22" font-weight="800">Ryzen 7 · 32 GB</text>
 <line x1="369" y1="194" x2="631" y2="194" stroke="#233752" stroke-width="1"/>
-<text x="369" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">8C AVX-512 cache-miss pool</text>
-<text x="369" y="248" fill="#cbd5e1" font-size="14">Remaining ~78% MoE experts</text>
+<text x="369" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">8C AVX-512 CpuMoeMissPool</text>
+<text x="369" y="248" fill="#cbd5e1" font-size="14">Remaining ~73% MoE + 0.70G KV</text>
 <text x="369" y="274" fill="#cbd5e1" font-size="14">1.5 GiB conversation &amp; prefix cache</text>
 <text x="369" y="300" fill="#cbd5e1" font-size="14">BF16 vision encoder (0 MiB VRAM)</text>
-<text x="369" y="325" fill="#93c5fd" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">17.92 GiB container RSS</text>
+<text x="369" y="325" fill="#93c5fd" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">17.37 GiB container RSS</text>
 
 <!-- Card 3: NVMe SSD -->
 <rect x="666" y="116" width="298" height="224" rx="14" fill="url(#cardBg)" stroke="#4f3c1e" stroke-width="1.4"/>
@@ -59,8 +59,8 @@
 <text x="684" y="178" fill="#f8fafc" font-size="22" font-weight="800">NVMe · 10.7 GiB</text>
 <line x1="684" y1="194" x2="946" y2="194" stroke="#233752" stroke-width="1"/>
 <text x="684" y="222" fill="#e2e8f0" font-size="14.5" font-weight="600">Standalone PLE n-gram table</text>
-<text x="684" y="248" fill="#cbd5e1" font-size="14">Quantized IQ4_NL (ple-IQ4_NL)</text>
+<text x="684" y="248" fill="#cbd5e1" font-size="14">Quantized IQ4_NL (8-way LRU)</text>
 <text x="684" y="274" fill="#cbd5e1" font-size="14">Streamed lazily via Direct I/O</text>
 <text x="684" y="300" fill="#cbd5e1" font-size="14">Never touches host RAM or VRAM</text>
-<text x="684" y="325" fill="#fcd34d" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">~61K rows/s on demand</text>
+<text x="684" y="325" fill="#fcd34d" font-size="12" font-weight="700" font-family="'SFMono-Regular', Consolas, monospace">~54–61K rows/s on demand</text>
 </svg>

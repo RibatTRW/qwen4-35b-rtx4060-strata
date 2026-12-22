@@ -1,4 +1,4 @@
-"""Patch Strata 0.1.84 (v0.2.34) control server for full Local AI / sero.local-ai compatibility:
+"""Patch Strata 0.1.90 (v0.2.38) control server for full Local AI / sero.local-ai compatibility:
 1. GET /metrics: honor STRATA_METRICS_FORMAT=prometheus for scrapers (Accept: */*) while keeping JSON for
    browser Monitor tab / explicit JSON requests.
 2. Prometheus output: add process_start_time_seconds, vllm:request_prefill_kv_computed_tokens_sum,
@@ -152,6 +152,7 @@ def patch_server():
     old_anthropic = '''        def _anthropic(self, req):
             svc.load()
             req = svc.with_shared(req, "anthropic")
+            req = {k: v for k, v in req.items() if k != "prompt_cache_key"}      # accepted and ignored on this route
             messages, tools, kw = anthropic_to_messages(req, svc.anthropic_think_unasked)'''
 
     new_anthropic = '''        def _anthropic(self, req):
@@ -159,6 +160,7 @@ def patch_server():
                 raise ValueError("messages must be a non-empty list: send at least one message")
             svc.load()
             req = svc.with_shared(req, "anthropic")
+            req = {k: v for k, v in req.items() if k != "prompt_cache_key"}      # accepted and ignored on this route
             messages, tools, kw = anthropic_to_messages(req, svc.anthropic_think_unasked)
             require_messages(messages)'''
     assert old_anthropic in src, "_anthropic block not found"
